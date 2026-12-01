@@ -27,7 +27,7 @@
       "name": "professionalify",
       "source": "./plugins/professionalify",
       "description": "Measure and raise the professionalism of documents, slides, charts, diagrams and UI copy along 16 axes, and turn every correction into an axis rule with a companion skill. Docs are in Korean.",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "productivity"
     },
     {
@@ -55,7 +55,7 @@
       "name": "skill-authoring",
       "source": "./plugins/skill-authoring",
       "description": "A method and scripts for building and refining agent skills: structure, routing, instruction shape, link and sentence-snapshot checks. Docs are in Korean.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development"
     },
     {

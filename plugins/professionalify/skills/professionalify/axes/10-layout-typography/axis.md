@@ -23,6 +23,6 @@ Butterick은 "문서에서 가장 중요한 네 가지 선택은 글자 크기, 
 
 ## 읽기 순서
 
-`measure.md`의 네 수치(크기, 행간, 행 길이, 글꼴)를 먼저 재고 위계 단계와 여백을 본다. 개선은 `improve.md`의 값 표를 그대로 적용한다. 한국어 PDF 보고서 설정 예는 `examples.md`.
+[measure.md](measure.md)의 네 수치(크기, 행간, 행 길이, 글꼴)를 먼저 재고 위계 단계와 여백을 본다. 개선은 [improve.md](improve.md)의 값 표를 그대로 적용한다. 한국어 PDF 보고서 설정 예는 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

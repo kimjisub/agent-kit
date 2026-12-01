@@ -1,6 +1,6 @@
 # 축 9. 다이어그램: 개선
 
-**로드 시점: 개선 단계에서, 합의된 범위 안에서.** 무엇을 잴지는 `measure.md`, 실제 전후 모양은 `examples.md`.
+**로드 시점: 개선 단계에서, 합의된 범위 안에서.** 무엇을 잴지는 [measure.md](measure.md), 실제 전후 모양은 [examples.md](examples.md).
 
 ## 원칙
 

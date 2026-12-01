@@ -2,7 +2,7 @@
 
 ## 정의
 
-글이 사람이 아니라 모델이 쓴 것으로 읽히게 만드는 표면 패턴. 두 층이다. 문장 층은 번역투, 관용구, 리듬, 접속사, 형식명사, 장식처럼 문장 안에서 나는 것이고, 문서 층은 친절 설명, 자기 PR 반복, 인공 균형, 메타 클로징처럼 문서 단위에서 나는 것이다. 문장 층의 정본은 `sources/quick-rules.md`(A~J 10범주, 심각도 S1~S3)다.
+글이 사람이 아니라 모델이 쓴 것으로 읽히게 만드는 표면 패턴. 두 층이다. 문장 층은 번역투, 관용구, 리듬, 접속사, 형식명사, 장식처럼 문장 안에서 나는 것이고, 문서 층은 친절 설명, 자기 PR 반복, 인공 균형, 메타 클로징처럼 문서 단위에서 나는 것이다. 문장 층의 정본은 [sources/quick-rules.md](sources/quick-rules.md)(A~J 10범주, 심각도 S1~S3)다.
 
 ## 켜지는 조건
 
@@ -23,6 +23,6 @@
 
 ## 읽기 순서
 
-측정은 `measure.md`의 문서 층 grep부터 돌리고, 문장 층은 `sources/quick-rules.md`를 열어 ID로 센다. 개선은 `improve.md`의 원칙(빼기 전용, 서법 보존)을 먼저 읽고 `sources/rewriting-playbook.md`의 레시피를 쓴다. 판단이 갈리는 패턴은 `sources/ai-tell-taxonomy.md`에서 그 ID의 예문을 본다. 막히면 `examples.md`.
+측정은 [measure.md](measure.md)의 문서 층 grep부터 돌리고, 문장 층은 [sources/quick-rules.md](sources/quick-rules.md)를 열어 ID로 센다. 개선은 [improve.md](improve.md)의 원칙(빼기 전용, 서법 보존)을 먼저 읽고 [sources/rewriting-playbook.md](sources/rewriting-playbook.md)의 레시피를 쓴다. 판단이 갈리는 패턴은 [sources/ai-tell-taxonomy.md](sources/ai-tell-taxonomy.md)에서 그 ID의 예문을 본다. 막히면 [examples.md](examples.md). 원전이 어디서 왔는지는 [sources/README.md](sources/README.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

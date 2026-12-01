@@ -23,6 +23,6 @@
 
 ## 읽기 순서
 
-`measure.md`의 요소별 점검(버튼 동사구, 라벨 명사구, 플레이스홀더 예시, 에러 원인+행동, 어투)을 화면마다 돌린다. 개선은 `improve.md`의 요소별 처방. 전/후는 `examples.md`.
+[measure.md](measure.md)의 신호 표를 화면마다 돌린다. 표는 요소별로 묶여 있고 묶음마다 처방 파일을 가리킨다. 개선은 [improve.md](improve.md)에서 원칙, 고치는 순서, 공통 규칙(어투, 앞에 중요한 말, 능동태, 조사)을 읽은 뒤, 고칠 문구가 놓인 요소의 파일만 연다. 버튼과 다이얼로그는 [improve/buttons.md](improve/buttons.md), 라벨과 제목 같은 이름 자리는 [improve/names.md](improve/names.md), 에러와 경고는 [improve/errors.md](improve/errors.md), 빈 상태와 배지는 [improve/states.md](improve/states.md), 헬프 텍스트와 안내문은 [improve/explanations.md](improve/explanations.md), 용어와 기능 이름은 [improve/terms.md](improve/terms.md). 전/후 사례는 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

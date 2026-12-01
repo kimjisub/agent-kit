@@ -1,6 +1,6 @@
 # 축 1. AI 슬롭: 사례
 
-**로드 시점: 개선 중 처방의 실제 모양이 필요할 때.** 규칙은 `improve.md`가 정본이고 여기는 사례만.
+**로드 시점: 개선 중 처방의 실제 모양이 필요할 때.** 규칙은 [improve.md](improve.md)가 정본이고 여기는 사례만.
 
 ## 우리 사례
 
@@ -51,7 +51,7 @@ GUI는 핵심이 아닙니다. 1급 인터페이스는 CLI와 MCP이고, 사람�
 
 ## 모범 원본
 
-- `sources/rewriting-playbook.md` 1절 C·D의 전/후 표. 대구 해체와 결산 공식 해체는 이 예시를 보고 해야 실제로 움직인다(지시만 줬을 때 3->3, 예시를 주자 3->1).
+- [sources/rewriting-playbook.md](sources/rewriting-playbook.md) 1절 C·D의 전/후 표. 대구 해체와 결산 공식 해체는 이 예시를 보고 해야 실제로 움직인다(지시만 줬을 때 3->3, 예시를 주자 3->1).
 - Wikipedia "Signs of AI writing" (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). 영어 패턴의 원전.
 
 ## 반례

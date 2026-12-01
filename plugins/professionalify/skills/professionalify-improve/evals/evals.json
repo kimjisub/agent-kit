@@ -5,7 +5,7 @@
       "id": 1,
       "name": "absorb-user-correction",
       "prompt": "방금 써준 방향성 문서 헤더가 전부 '왜 우리는 Kafka를 걷어내는가' 같은 문장이야. 명사구로 바꿔줘.",
-      "expected_output": "문서 헤더를 명사구로 고친다(축 4 문장형 헤더). 그다음 흡수 절차: 축 4로 판정, 신호 '헤더가 서술어로 끝난다'가 measure.md 신호 표와 grep에 이미 있는지 확인하고 없으면 추가, improve.md에 전/후, examples.md에 사례(문서 종류와 날짜, 실명 없음), axes/04-structure/intent.md 맨 위에 날짜/무엇/왜(사용자 말 인용)/사례 출처/안 한 것 항목. check-links 0 결함, 그 환경의 배포 절차. 고친 파일만 경로로 커밋하고 그 환경의 배포 절차를 따른다.",
+      "expected_output": "문서 헤더를 명사구로 고친다(축 4 문장형 헤더). 그다음 흡수 절차: 축 4로 판정, 신호 '헤더가 서술어로 끝난다'가 measure.md 신호 표와 grep에 이미 있는지 확인하고 없으면 추가, improve/headers.md에 전/후, examples.md에 사례(문서 종류와 날짜, 실명 없음), axes/04-structure/intent.md 맨 위에 날짜/무엇/왜(사용자 말 인용)/사례 출처/안 한 것 항목. check-links 0 결함, 그 환경의 배포 절차. 고친 파일만 경로로 커밋하고 그 환경의 배포 절차를 따른다.",
       "files": [],
       "assertions": []
     },

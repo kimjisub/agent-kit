@@ -24,6 +24,8 @@
 
 ## 읽기 순서
 
-`measure.md`의 체크리스트 넷(1쪽으로 결정 가능한가, 실무자가 회신할 정보가 있는가, 두 독자가 같은 절을 읽는가, 마지막에 누가 무엇을 언제까지 정하는지 있는가)을 먼저 묻는다. 분리 신호가 둘 이상이면 `improve.md`의 두 문서 구성을 본다. 분리를 거부하면 `improve.md`의 위계 강화로 간다.
+[measure.md](measure.md)의 체크리스트 넷(1쪽으로 결정 가능한가, 실무자가 회신할 정보가 있는가, 두 독자가 같은 절을 읽는가, 마지막에 누가 무엇을 언제까지 정하는지 있는가)을 먼저 묻고, 신호 표에서 걸린 상황을 적는다.
+
+고칠 때는 [improve.md](improve.md)에서 어느 상황에서나 적용되는 처방을 읽고, 상황 표에서 지금 다루는 산출물의 파일만 연다. 이력서면 [improve/resume.md](improve/resume.md), 인계 문서면 [improve/handover.md](improve/handover.md)와 [improve/detail.md](improve/detail.md), 메일과 요청과 회의록이면 [improve/opening.md](improve/opening.md), 의뢰서와 바깥으로 보내는 결과물이면 [improve/outbound.md](improve/outbound.md)다. 분리 신호가 둘 이상이면 [improve/split.md](improve/split.md)의 두 문서 구성을 보고, 분리를 거부하면 같은 파일의 "분리를 거부했을 때"로 간다. 실제 전후 모양은 [examples.md](examples.md)의 같은 상황 소제목에 있다.
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

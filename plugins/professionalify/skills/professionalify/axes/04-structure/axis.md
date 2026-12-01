@@ -23,6 +23,6 @@ Minto의 피라미드 원칙은 답을 맨 위에 두고, 모든 상위 아이�
 
 ## 읽기 순서
 
-`measure.md`의 불릿+표 비율과 키워드 빈도를 먼저 재고, 처음 1쪽만 읽고 결정이 되는지 묻는다. 개선은 `improve.md`의 정보 유형별 형태 표와 위계 재설계를 쓴다. 재배열은 `examples.md`의 방향성 문서 사례를 보고 절 참조를 어떻게 맞췄는지 확인한다.
+[measure.md](measure.md)의 불릿+표 비율과 키워드 빈도를 먼저 재고, 처음 1쪽만 읽고 결정이 되는지 묻는다. 장 사이의 겹침은 [scripts/section-overlap.py](scripts/section-overlap.py)로 뽑는다. 개선은 [improve.md](improve.md)의 원칙과 고치는 순서를 읽고, 그 표에서 측정에 걸린 신호의 소제목과 같은 상황 파일만 연다. 불릿과 표가 많으면 [improve/format.md](improve/format.md), 헤더가 문장이면 [improve/headers.md](improve/headers.md), 강연이나 회의 정리면 [improve/transcripts.md](improve/transcripts.md), 장 순서를 다시 짜면 [improve/order.md](improve/order.md)와 [improve/references.md](improve/references.md)다. 실제 전후 모양은 [examples.md](examples.md)에 있다. 재배열은 그 파일의 방향성 문서 사례를 보고 절 참조를 어떻게 맞췄는지 확인한다.
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

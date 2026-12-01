@@ -23,6 +23,6 @@ Diátaxis는 문서가 실패하는 이유를 "네 가지 다른 필요를 한 �
 
 ## 읽기 순서
 
-`measure.md`의 종류 판정(이 문서는 넷 중 무엇인가, 섞였는가)을 먼저 한다. 개선은 `improve.md`의 종류별 골격과 문체 규칙. 실제 README와 런북 전/후는 `examples.md`.
+[measure.md](measure.md)의 종류 판정(이 문서는 넷 중 무엇인가, 섞였는가)을 먼저 한다. 개선은 [improve.md](improve.md)의 종류별 골격과 문체 규칙. 실제 README와 런북 전/후는 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

@@ -1,6 +1,6 @@
 {
   "name": "skill-authoring",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A method for building and refining agent skills: skeleton, when to split files and where, READ routing, instruction shape, machine checks (link and sentence-snapshot scripts) and change logs.",
   "author": {
     "name": "Jisub Kim",

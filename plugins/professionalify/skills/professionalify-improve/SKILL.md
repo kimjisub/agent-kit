@@ -106,6 +106,7 @@ professionalify 는 산출물을 재고 고치는 지식(16축의 신호와 처�
    - 켜지는 조건이 늘면 `axis.md`. 채점 기준이 바뀌면 `measure.md` 채점 표와 professionalify `steps/scoring.md`
    - 축을 가로지르는 태도면 professionalify `SKILL.md` 의 핵심 원칙. 지적을 받는 절차 자체가 바뀌면 이 파일
    - 맞는 축이 없으면 professionalify 루트 intent 의 "축 후보" 절. 후보가 셋 모이면 축을 만든다
+   - 축 파일이 상황별 하위 문서로 갈라져 있으면(improve.md 가 `| 상황 |` 인덱스면) 맞는 상황 파일에 넣고 인덱스의 "무엇이 있나" 칸에 처방 이름을 더한다. 넣은 뒤 리프가 150줄을 넘으면 professionalify SKILL.md 공통 메커니즘의 "문서 트리" 대로 상황별로 가르고 원래 파일을 인덱스로 바꾼다
 4. **intent 에 적는다.** 고친 축의 `intent.md`(루트를 고쳤으면 `SKILL.intent.md`) 맨 위에 항목 하나를 아래 형식으로 쓴다. 이 스킬을 고쳤으면 이 스킬의 `SKILL.intent.md` 다.
 5. **검사하고 배포한다.** 공통 메커니즘대로.
 
@@ -114,6 +115,7 @@ professionalify 는 산출물을 재고 고치는 지식(16축의 신호와 처�
 **검사와 배포.** 링크 검사를 professionalify 원본 폴더와 이 스킬 원본 폴더에 각각 돌려, 고친 파일에서 나온 결함이 0인지 본다. 원본 저장소에서 내가 고친 파일만 경로로 지정해 커밋하고, 그 환경의 배포 절차(push, 동기화 도구)로 설치본까지 갱신한다.
 
 ```bash
+python3 <professionalify 원본 폴더>/scripts/check-tree.py <professionalify 원본 폴더>
 python3 <skill-authoring 폴더>/scripts/check-links.py <professionalify 원본 폴더>
 python3 <skill-authoring 폴더>/scripts/check-links.py <이 스킬 원본 폴더>
 ```

@@ -23,6 +23,6 @@
 
 ## 읽기 순서
 
-`measure.md`의 PSST 항목 체크리스트와 심사 순서 대조를 먼저 한다. 개선은 `improve.md`의 항목별 채우기와 출처 붙이기. 항목별 문장 예는 `examples.md`.
+[measure.md](measure.md)의 PSST 항목 체크리스트와 심사 순서 대조를 먼저 한다. 개선은 [improve.md](improve.md)의 항목별 채우기와 출처 붙이기. 항목별 문장 예는 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

@@ -23,6 +23,8 @@ Refactoring UI의 첫 주장은 "인터페이스 문제 대부분은 위계 문�
 
 ## 읽기 순서
 
-`measure.md`의 위계 점검(흑백 스크린샷 테스트, 스케일 이탈 값, 그룹핑)을 돌린다. 개선은 `improve.md`의 순서(위계 -> 간격 -> 크기 -> 색)를 따른다. 실제 화면 전/후는 `examples.md`.
+[measure.md](measure.md)의 공통 점검(렌더 확보, 흑백 테스트)을 먼저 돌리고, 그 파일의 상황 표에서 화면에 있는 요소의 신호 파일만 연다. 개선은 [improve.md](improve.md)의 순서(위계 -> 간격 -> 크기 -> 색)와 공통 처방을 읽은 뒤, 신호가 나온 파일과 같은 이름의 처방 파일을 연다(신호가 [measure/lists-tables.md](measure/lists-tables.md)에서 나왔으면 [improve/lists-tables.md](improve/lists-tables.md)). 실제 화면 전/후는 [examples.md](examples.md).
+
+화면 전체를 처음 볼 때는 [간격, 크기, 색, 면](improve/visual-system.md)과 [행동의 자리](improve/actions.md)부터 연다. 목록 화면이면 [목록과 표](improve/lists-tables.md), 폼이면 [폼과 입력](improve/forms.md), 대시보드면 [대시보드와 카드](improve/dashboard.md), 좁은 폭이나 터미널 화면이면 [좁은 폭](improve/responsive.md), 빈 상태와 오류면 [상태와 되울림](improve/states.md)을 더한다.
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

@@ -23,6 +23,6 @@
 
 ## 읽기 순서
 
-`measure.md` grep을 돌리고 체크리스트 셋(약칭 정의, 풀 법인격 위치, 마지막 줄)을 눈으로 본다. 개선은 `improve.md` 대조표를 그대로 쓴다. 법인격 호칭이 애매하면 `examples.md`.
+[measure.md](measure.md) grep을 돌리고 체크리스트 셋(약칭 정의, 풀 법인격 위치, 마지막 줄)을 눈으로 본다. 개선은 [improve.md](improve.md) 대조표를 그대로 쓴다. 법인격 호칭이 애매하면 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

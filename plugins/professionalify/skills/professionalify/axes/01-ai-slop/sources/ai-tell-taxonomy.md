@@ -1,4 +1,5 @@
 # AI 한글 티 분류 체계 v2.0 (Korean AI-Tell Taxonomy)
+<!-- tree: exempt 외부 원전. 패턴 ID 로 grep 해 그 항목만 읽는다 -->
 
 LLM(ChatGPT·Claude·Gemini 등)이 생성한 한글 글에서 반복적으로 관찰되는 "AI 티" 패턴을 10개 대분류 × 서브 패턴으로 정리한다. 윤문 파이프라인의 진단·윤문·마무리 콜(diagnostician·monolith·finalizer)이 공유하는 단일 진실 원천(SSOT). 각 패턴마다 (1) 정의, (2) 시그니처 예문, (3) 심각도(S1 결정적 / S2 강함 / S3 약함), (4) 윤문 처방을 제공한다.
 

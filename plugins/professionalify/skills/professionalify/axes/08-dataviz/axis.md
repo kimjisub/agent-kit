@@ -24,6 +24,6 @@ Tufte의 data-ink ratio는 "데이터를 나타내지 않는 픽셀은 지운다
 
 ## 읽기 순서
 
-`measure.md`의 형태 판정과 비타협 규칙 체크리스트를 차트마다 돌린다. 개선은 `improve.md`의 형태 선택 표와 색 규칙을 쓰고, 렌더할 것이면 `dataviz` 스킬을 부른다. 좋은 차트와 나쁜 차트의 실제 모양은 `examples.md`.
+[measure.md](measure.md)의 형태 판정과 비타협 규칙 체크리스트를 차트마다 돌린다. 개선은 [improve.md](improve.md)의 형태 선택 표와 색 규칙을 쓰고, 렌더할 것이면 `dataviz` 스킬을 부른다. 좋은 차트와 나쁜 차트의 실제 모양은 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.

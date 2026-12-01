@@ -23,6 +23,6 @@ C4 모델은 다이어그램을 네 층(Context, Container, Component, Code)으�
 
 ## 읽기 순서
 
-`measure.md`의 요소 점검(타입, 설명, 기술, 라벨, 범례)을 그림마다 돌린다. 개선은 `improve.md`의 층 분리와 mermaid 관례를 쓴다. 실제 mermaid 전/후는 `examples.md`.
+[measure.md](measure.md)의 요소 점검(타입, 설명, 기술, 라벨, 범례)을 그림마다 돌린다. 개선은 [improve.md](improve.md)의 층 분리와 mermaid 관례를 쓴다. 실제 mermaid 전/후는 [examples.md](examples.md).
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.
