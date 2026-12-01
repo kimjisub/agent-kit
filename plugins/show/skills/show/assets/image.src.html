@@ -4,6 +4,8 @@
      렌더: node <스킬 폴더>/kit/render.mjs image.src.html --png   -> image.html, image.png
      대상이 눈에 보이는 것(물건, 장소, 음식, 시안, 화면)이면 실제 사진이 먼저다. 칸마다 사진 한 장, 그것만의 차이 두세 줄, 판정 한 줄.
      스펙 표를 그대로 찍지 않는다. 대상의 사진은 data-photo 를 단다(캡처 수에 안 센다).
+     고를 수 있는 것(제품, 장소, 메뉴)을 견주면 칸마다 data-item="이름", 그 안에 data-photo 사진과 data-link 짧은 주소 한 줄.
+     걸러 낸 후보도 작은 칸으로 사진과 주소를 단다. 그림 아래 글에 칸마다 전체 링크. 빠지면 png.mjs 가 ✗ 를 낸다.
      건네는 법(아래 글 1~3줄, 첨부 줄)은 steps/60-output.md §이미지로 건네기 -->
 <html lang="ko" data-image>
 <head>

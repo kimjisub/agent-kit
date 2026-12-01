@@ -78,7 +78,14 @@ function measure(minText) {
   const captures = shown.filter((i) => i.naturalWidth >= 400 && !i.closest("[data-photo]")).length;
   const photos = shown.length;
   const decisions = document.querySelectorAll("main [data-decide]").length;
-  return { height: Math.ceil(document.documentElement.scrollHeight), width: document.documentElement.scrollWidth, small, wide, past, captures, photos, decisions, image: document.documentElement.hasAttribute("data-image") };
+  // things being compared (data-item cards: products, places, menus). Each needs its own photo and a link the reader can open
+  const items = [...document.querySelectorAll("main [data-item]")];
+  const name = (el) => short(el.getAttribute("data-item") || el.textContent).slice(0, 24);
+  const unphotographed = items.filter((el) => !el.querySelector("[data-photo]") && !el.matches("[data-photo]") && !/사진 못 구함|no photo found/i.test(el.textContent)).map(name);
+  const unlinked = items.filter((el) => !el.querySelector("[data-link]")).map(name);
+  // a page of prices with no photo is a product comparison drawn as a spec table
+  const prices = (document.querySelector("main")?.innerText.match(/\d[\d,]*\s*원|₩\s*\d|KRW\s*\d|\$\s*\d/g) || []).length;
+  return { height: Math.ceil(document.documentElement.scrollHeight), width: document.documentElement.scrollWidth, small, wide, past, captures, photos, decisions, items: items.length, unphotographed, unlinked, prices, noPhoto: document.documentElement.getAttribute("data-no-photo"), image: document.documentElement.hasAttribute("data-image") };
 }
 
 // Every element with its own text, and the fonts the browser drew that text with. A font that is not a web font is the device's.
@@ -149,6 +156,10 @@ export async function toPng(file, { out, width = PNG_WIDTH, scale = PNG_SCALE } 
       if (m.captures >= 4) over.push(`${m.captures} captures`);
       if (m.decisions >= 4) over.push(`${m.decisions} decisions`);
       if (over.length) problems.push(`image: ${over.join(", ")}; this belongs on a page. Publish the link page and hand over a picture of its first screen with the address (show SKILL, the exit table). If the reader cannot open links, split it into two images with one claim each`);
+      // comparing things: every card shows the thing and says where to get it (pages §물건 비교 한 장)
+      if (m.unphotographed.length) problems.push(`item without a photo: ${m.unphotographed.slice(0, 4).join(", ")}; put the thing's real photo (data-photo) in each data-item card, or write 「사진 못 구함」 there`);
+      if (m.unlinked.length) problems.push(`item without a link: ${m.unlinked.slice(0, 4).join(", ")}; add a data-link line with the short address in each data-item card, and list the full links under the picture`);
+      if (!m.photos && !m.items && m.prices >= 2 && m.noPhoto === null) problems.push(`${m.prices} prices and no photo: this compares things as a spec table. Make data-item cards with a photo and a data-link each, or mark <html data-no-photo="reason"> when the subject cannot be seen`);
     }
     return { out, w: size.w, h: size.h, css: { width, height: m.height }, scale, image: m.image, photos: m.photos, problems };
   } catch (e) {
