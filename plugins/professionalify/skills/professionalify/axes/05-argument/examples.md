@@ -42,6 +42,7 @@
 - IPCC AR5 Uncertainty Guidance Note. 확신(confidence)을 증거 x 합의로, 가능성(likelihood)을 7단계 척도로. 보고서 전체가 같은 단어를 같은 확률로 쓴다.
 - Gigerenzer, "What are natural frequencies?" (2011). "98명 중 9명이 양성"이 "양성 예측도 9.2%"보다 의사에게도 이해된다.
 - Amazon 6-pager의 "Lessons Learned" 절. 실패와 한계가 전략 우선순위보다 앞에 온다.
+- 여러 제품의 원칙 문서에서 반복된 형식. 항목마다 원칙, 왜(문제와 출처), 함의(그래서 못 하는 것)를 두고, 합의되지 않은 것은 "미결 질문"으로 원칙과 다른 절에 모은다. 근거를 붙이지 못한 제안은 지운다.
 
 ## 반례
 
