@@ -13,9 +13,10 @@ C=<council 스킬 폴더>/scripts/council.py
 timeout 400 python3 "$C" members --chair <세션 모델 계열>        # 6시간 안에 쟀으면 건너뛴다
 RUN=~/.council/runs/$(date +%Y%m%d-%H%M)-polish-<슬러그>; mkdir -p "$RUN"
 # question.md 를 쓴다 (아래)
-timeout 1900 python3 "$C" stage1 "$RUN" --cwd "$RUN" --chair <세션 모델 계열>
+timeout 1900 python3 "$C" stage1 "$RUN" --cwd "$RUN" --chair <세션 모델 계열> --model antigravity=gemini-4-hydrogen-high
 ```
 
+- **agy 는 Gemini 4 Hydrogen(high)으로 부른다.** council 의 agy 위원 기본값은 Gemini 4 Neon 이고, 문구 다듬기는 표현과 어긋남만 짚으면 되어 더 싸고 빠른 Hydrogen 으로 충분하다(2026-11-24 지정, 이전에는 3.8 Flash 였다). `--model` 은 이 실행에만 쓰이고 council 의 위원 캐시를 바꾸지 않는다. agy 에 그 모델이 없으면(`agy models`) 이 옵션을 빼고 council 기본값으로 돈다.
 - 위원은 `members` 가 `use` 로 고른 것 전부다. 하나만 쓰려면 `--members antigravity` 처럼 준다. 이때 모델은 members 캐시에서 온다. 캐시가 없으면 CLI 기본 모델(다른 회사 모델일 수 있다)로 가니 `members` 를 먼저 돈다.
 - `use` 가 0 이면 교차 다듬기를 건너뛰고, 건너뛰었다는 것과 `fix` 줄을 결과에 적는다. 혼자 다듬은 결과를 교차 검토를 거친 것처럼 내지 않는다.
 - 답은 `$RUN/stage1/<위원>.md` 에 있다. stage2(익명 순위)는 돌지 않는다. 여기서 필요한 것은 순위가 아니라 지적이다.

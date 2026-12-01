@@ -52,6 +52,7 @@ PROBE_TIMEOUT = 120
 PROBE_PROMPT = "Reply with the single word OK and nothing else. Do not use any tools."
 # codex 는 사용자 설정의 추론 강도를 따르는데, 평소 작업용으로 낮춰 둔 경우가 많다. 위원 답은 이 값으로 올린다.
 CODEX_EFFORT = os.environ.get("COUNCIL_CODEX_EFFORT", "high")
+AGY_MODEL = os.environ.get("COUNCIL_AGY_MODEL", "gemini-4-neon-high")
 
 # 순서가 우선순위다. 모델 계열이 겹치면 앞의 위원이 남는다. 모델사가 직접 낸 CLI 를 앞에 두고,
 # 여러 회사 모델을 고를 수 있는 cursor 를 뒤에 둔다. Gemini 자리는 agy 가 맡는다. Gemini CLI 는
@@ -133,6 +134,11 @@ def default_model(member):
     """위원이 자기 계열 모델로 답하게 고른다. None 이면 CLI 의 기본 모델을 쓴다."""
     if member == "antigravity":
         gem = [i for i in list_model_ids(member) if i.startswith("gemini")]
+        # 위원 자리는 Gemini 4 Neon(high)이다(2026-11-24 지정). agy models 의 나열 순서는 바뀌므로
+        # 첫 high 를 고르면 3.8 Flash 같은 구형이 걸린다. COUNCIL_AGY_MODEL 로 바꿀 수 있다.
+        for want in (AGY_MODEL, "gemini-4-neon-high", "gemini-4-neon-xhigh"):
+            if want in gem:
+                return want
         high = [i for i in gem if "high" in i]
         return (high or gem or [None])[0]
     if member == "cursor":
@@ -567,8 +573,10 @@ def main():
     if args.stage in ("lenses", "stage1"):
         cache = load_cache()
         if not members:
-            if args.refresh or overrides or not cache_fresh(cache):
-                cache = detect(ALL_MEMBERS, overrides, args.chair)
+            # 실행 한 번에만 쓰는 --model(예: professionalify 가 agy 를 Hydrogen 으로 부를 때)은 캐시에 남기지 않는다.
+            # 남기면 다음 council 이 그 모델로 돈다. 위원 모델을 바꿔 두려면 members --model 을 쓴다.
+            if args.refresh or not cache_fresh(cache):
+                cache = detect(ALL_MEMBERS, {}, args.chair)
             members, skipped = report_members(cache, args.chair)
             if not members:
                 sys.exit("쓸 수 있는 외부 위원이 없다. 위 fix 를 보고 로그인하거나 CLI 를 올린다")

@@ -67,7 +67,7 @@ timeout 400 python3 <이 스킬>/scripts/council.py members [--chair claude]
 ```
 
 1. 위원마다 한 단어 질문을 읽기 전용으로 실제로 던진다. CLI 의 로그인 상태 명령은 토큰이 만료돼도 로그인됐다고 답하므로 믿지 않는다. 병렬이라 20초 안팎이다.
-2. 위원별로 쓸 모델을 고른다. agy 는 Gemini 계열, cursor 는 Composer 를 고른다. 각 CLI 의 기본값이 다른 회사 모델로 갈 수 있어서다. `--model cursor=<id>` 로 바꿀 수 있다.
+2. 위원별로 쓸 모델을 고른다. agy 는 Gemini 4 Neon(`gemini-4-neon-high`, 환경변수 `COUNCIL_AGY_MODEL` 로 바꾼다), cursor 는 Composer 를 고른다. 각 CLI 의 기본값이 다른 회사 모델로 갈 수 있어서다. `--model cursor=<id>` 로 바꿀 수 있다. lenses, stage1 에 준 `--model` 은 그 실행에만 쓰이고 캐시에 남지 않는다. 위원 모델을 바꿔 두려면 `members --model` 로 다시 잰다.
 3. `--chair` 에 의장 계열(`claude`, `gpt`, `gemini`, `grok`)을 준다. 기본은 `claude` 다. 의장과 같은 계열 위원, 그리고 우선순위(codex, antigravity, grok, cursor)에서 앞 위원과 계열이 겹치는 위원은 `skip` 이 된다.
 4. 결과는 `use`/`skip` 줄과 `fix:` 줄로 나온다. `fix` 는 사용자가 할 일이다.
 
