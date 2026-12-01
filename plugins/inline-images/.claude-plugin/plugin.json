@@ -1,0 +1,13 @@
+{
+  "name": "inline-images",
+  "version": "0.2.0",
+  "description": "Draw local images in the terminal: under a reply that links one, and under the Read call that opened one. /image-size changes their size.",
+  "author": {
+    "name": "Jisub Kim",
+    "url": "https://github.com/kimjisub"
+  },
+  "homepage": "https://github.com/kimjisub/agent-kit/tree/main/plugins/inline-images",
+  "repository": "https://github.com/kimjisub/agent-kit",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

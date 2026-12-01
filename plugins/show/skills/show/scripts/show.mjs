@@ -26,7 +26,7 @@
 //                                              길이, 번호 단계, 넓은 표 같은 약한 신호는 적어 두었다가 inbox --hook 이 다음 발화에 한 줄로 싣는다. 알림으로 시작한 턴은 건너뛴다.
 //                                              그림이나 show 링크가 이미 있으면, stop_hook_active 면, SHOW_NUDGE=off 면 그냥 끝낸다
 //   node show.mjs nudge check [파일]           글 하나(없으면 stdin)를 세어 판정만 낸다(nudge 는 막기, hint 는 다음 발화 알림)
-//   node show.mjs surface                      이 세션이 어떤 화면으로 보이는지 낸다. SURFACE orca-chat(Orca 채팅 보기), orca-cli(Orca 터미널 보기),
+//   node show.mjs surface                      이 세션이 어떤 화면으로 보이는지 낸다. 터미널이 있으면 COLUMNS(칸 수)도 낸다. SURFACE orca-chat(Orca 채팅 보기), orca-cli(Orca 터미널 보기),
 //                                              terminal(Orca 밖). 셋 다 그림은 PNG 를 마크다운 이미지로 붙인다. orca-native-chat(Orca 채팅 세션)만 ::orca-visual
 //   node show.mjs service install|uninstall|status [--print]
 //                                              서버를 기기 서비스로 상주시킨다(macOS launchd, 리눅스 systemd --user). 재부팅 뒤에도 링크가 열린다.
@@ -62,7 +62,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import os from 'node:os';
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HOME = process.env.SHOW_HOME || path.join(os.homedir(), '.show');
@@ -425,7 +425,7 @@ async function main() {
   if (cmd === 'map') return map(argv[0], argv[1], argv[2]);
   if (cmd === 'work') return work(argv.filter((a) => !a.startsWith('--')).join('-'));
   if (cmd === 'setup') return setup(argv.includes('--service'));
-  if (cmd === 'surface') { const s = await surface(); console.log(`SURFACE ${s.kind}\n${s.why}${s.scratch ? `\nSCRATCH ${s.scratch}` : ''}`); return; }
+  if (cmd === 'surface') { const s = await surface(), cols = /^(orca-cli|terminal)$/.test(s.kind) ? terminalColumns() : null; console.log(`SURFACE ${s.kind}${cols ? `\nCOLUMNS ${cols}` : ''}\n${s.why}${s.scratch ? `\nSCRATCH ${s.scratch}` : ''}`); return; }
   if (cmd === 'nudge' && argv.includes('--hook')) return hookNudge();
   if (cmd === 'nudge' && argv[0] === 'check') { const t = fs.readFileSync(argv[1] || 0, 'utf8'); const s = await surface(); console.log(JSON.stringify({ surface: s.kind, ...nudgeVerdict(t) }, null, 2)); return; }
   if (cmd === 'nudge') return nudgeInstall(argv[0], argv);
@@ -448,7 +448,8 @@ async function main() {
 // 같은 claude 세션이라도 Orca 의 채팅 보기면 답 안의 마크다운 이미지가 그림으로 뜨고, 터미널이면 경로 글자로 남는다.
 // 사용자는 그림이 필요하면 채팅 보기로 바꿔 보므로, 출구는 보기로 가르지 않는다. 가르는 것은 Orca 가 직접 돌리는 채팅 하나다.
 // orca-native-chat  Orca 가 직접 돌리는 채팅 세션. ORCA_CHAT_SCRATCH_DIR 에 HTML 을 두고 ::orca-visual 줄로 답 안에 띄운다(Orca 의 orca-chat-visuals 스킬)
-// orca-chat, orca-cli, terminal  그림은 PNG 를 ![제목](절대 경로) 로 답에 붙인다(채팅 보기면 바로, 터미널 보기면 채팅 보기로 바꿀 때 뜬다)
+// orca-chat, orca-cli, terminal  그림은 PNG 를 ![제목](절대 경로) 로 답에 붙인다(채팅 보기면 바로. 터미널 보기면 inline-images mod 가 있을 때 그 자리에,
+//                               없으면 채팅 보기로 바꿀 때 뜬다)
 // Orca 는 보기 방식을 claude 에 넘기지 않는다. 그 기기의 Orca 상태 DB(profile-state.db)에서 이 탭의 viewMode 와 판 배치의 chatLeafId 를 읽는다.
 // Orca 내부 형식이라 버전이 바뀌면 못 읽을 수 있고, 그때는 orca-cli 로 떨어진다(링크는 어디서나 열린다)
 async function surface(env = process.env) {
@@ -486,8 +487,24 @@ async function surface(env = process.env) {
   }
 }
 
+// 이 세션이 붙은 터미널의 칸 수. 도구로 돌면 stdout 이 터미널이 아니라서, 조상 프로세스가 붙은 tty 를 찾아 stty 로 읽는다.
+// 터미널이 없거나(백그라운드, 원격 게이트웨이) ps, stty 가 없으면 null
+function terminalColumns(pid = process.ppid) {
+  if (process.platform !== 'darwin' && process.platform !== 'linux') return null;
+  const run = (cmd, args) => (spawnSync(cmd, args, { encoding: 'utf8', timeout: 2000 }).stdout || '').trim();
+  for (let depth = 0; depth < 12 && pid > 1; depth++) {
+    const [ppid, tty] = run('ps', ['-o', 'ppid=,tty=', '-p', String(pid)]).split(/\s+/);
+    if (tty && !tty.startsWith('?')) {
+      const size = run('stty', [process.platform === 'darwin' ? '-f' : '-F', `/dev/${tty}`, 'size']);
+      return Number(size.split(/\s+/)[1]) || null;
+    }
+    pid = Number(ppid);
+  }
+  return null;
+}
+
 const SURFACE_NOTE = {
-  image: 'show: 그림이 받을 답(숫자 셋 이상, 단계 넷 이상, 구조, 전후, 큰 작업의 완료 보고)은 show 의 이미지 페이지를 `show.mjs work <주제>` 폴더에서 PNG 로 찍고 publish 해, `![제목](<PNG 절대 경로>)` 한 줄과 그 아래 웹 주소(PNG_PUBLIC) 한 줄로 건넵니다. 로컬 경로가 안 열리는 자리에서는 웹 주소로 봅니다. 글은 결론과 할 일 1~3줄로 둡니다. Orca 의 터미널 보기여도 같습니다. 사용자가 채팅 보기로 바꿔 봅니다. 세로 1,900px 를 넘거나 결정이 넷 이상인 보고, 조사와 계획 리뷰는 페이지로 올리고 그 첫 화면 그림과 주소를 함께 건넵니다.',
+  image: 'show: 그림이 받을 답(숫자 셋 이상, 단계 넷 이상, 구조, 전후, 큰 작업의 완료 보고)은 show 의 이미지 페이지를 `show.mjs work <주제>` 폴더에서 PNG 로 찍고 publish 해, `![제목](<PNG 절대 경로>)` 한 줄과 그 아래 웹 주소(PNG_PUBLIC) 한 줄로 건넵니다. 로컬 경로가 안 열리는 자리에서는 웹 주소로 봅니다. 글은 결론과 할 일 1~3줄로 둡니다. 터미널 보기여도 같습니다. inline-images mod 가 있으면 터미널에 그려지고 없으면 채팅 보기에서 봅니다. `show.mjs surface` 의 COLUMNS 가 80 미만이고 터미널에서 읽는 사용자면 `--width 800` 으로 찍습니다. 세로 1,900px 를 넘거나 결정이 넷 이상인 보고, 조사와 계획 리뷰는 페이지로 올리고 그 첫 화면 그림과 주소를 함께 건넵니다.',
   'orca-native-chat': 'show: 이 세션은 Orca 가 직접 돌리는 채팅입니다. 그림은 Orca 의 orca-chat-visuals 스킬대로 ORCA_CHAT_SCRATCH_DIR 에 HTML 을 두고 ::orca-visual 줄로 답 안에 띄웁니다. 그 그림은 네트워크를 못 쓰므로 결정과 의견을 받을 보고는 show 링크로 건넵니다.',
 };
 const noteKey = (kind) => (kind === 'orca-native-chat' ? kind : 'image');

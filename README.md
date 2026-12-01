@@ -16,6 +16,7 @@ How I work with coding agents, packed as plugins you can install one at a time. 
 | [council](plugins/council) | Asks one question to several model CLIs, has them rank the anonymized answers, and synthesizes one answer as chair |
 | [skill-authoring](plugins/skill-authoring) | A method and scripts for building and refining agent skills |
 | [plain-korean](plugins/plain-korean) | Output style for agents working in Korean: answer first, plain sentences, actions and numbers over metaphors, keyboard-typable characters |
+| [inline-images](plugins/inline-images) | Draws local images in the terminal, under the reply that links one or the Read call that opened one. `/image-size` resizes them (Claude Code only) |
 | [quiet](plugins/quiet) | Hides tool call rows so the transcript shows only the conversation. `/quiet` toggles it (Claude Code only) |
 
 Skill docs and the output style are in Korean.
@@ -62,6 +63,7 @@ MIT. Third-party parts keep their own notice next to them (`plugins/show/skills/
 | [council](plugins/council) | 같은 질문을 여러 모델 CLI 에 묻고, 출처를 가린 답을 서로 순위 매기게 한 뒤 하나로 종합합니다 |
 | [skill-authoring](plugins/skill-authoring) | 에이전트 스킬을 짓고 다듬는 방법론과 검사 스크립트 |
 | [plain-korean](plugins/plain-korean) | 한국어로 일하는 에이전트의 문체 규칙. 결론 먼저, 평서형 단문, 은유 대신 동작과 수치, 자판으로 칠 수 있는 문자만 |
+| [inline-images](plugins/inline-images) | 답변에 적은 이미지와 Read 로 연 이미지를 터미널에 그립니다. `/image-size` 로 크기를 바꿉니다(Claude Code 전용) |
 | [quiet](plugins/quiet) | 도구 호출 줄을 숨겨 대화만 보이게 합니다. `/quiet` 로 켜고 끕니다(Claude Code 전용) |
 
 Claude Code 에서는 프롬프트에서 설치합니다.

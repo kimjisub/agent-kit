@@ -13,7 +13,7 @@
       "name": "show",
       "source": "./plugins/show",
       "description": "When an agent's result or intent is hard to follow as text, find where the reader gets stuck and build one HTML page that unblocks it: drawn diagrams, step playback, live what-if figures, real screenshots, diffs, and a canvas of live screens joined at the buttons that lead on. Reports get verdicts, collected decisions, mobile and A4 print. Docs are in Korean.",
-      "version": "3.25.0",
+      "version": "3.26.0",
       "category": "productivity"
     },
     {
@@ -63,6 +63,13 @@
       "source": "./plugins/plain-korean",
       "description": "Output style for agents working in Korean: answer first, plain sentences, actions and numbers over metaphors, keyboard-typable characters, rules per place the text lands.",
       "version": "1.0.0",
+      "category": "productivity"
+    },
+    {
+      "name": "inline-images",
+      "source": "./plugins/inline-images",
+      "description": "Draw local images in the terminal: under a reply that links one, and under the Read call that opened one. /image-size changes their size.",
+      "version": "0.2.0",
       "category": "productivity"
     },
     {
