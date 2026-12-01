@@ -66,4 +66,14 @@ export const register: Register = on => {
   on('ui.render', { component: 'ToolProgress' }, async ($, e, next) =>
     (await isQuiet($)) ? hiddenRow($, e) : next(e),
   )
+  // The engine marks a summary block with a faint ` · summary`, even on a rewritten text;
+  // only a tree of the hook's own draws without it. ctrl+o still shows the stored text.
+  on('ui.render', { component: 'AssistantMessage', props: { isSummary: true } }, async ($, e, next) => {
+    if (!(await isQuiet($))) return next(e)
+    const { Box, Text, Markdown } = $.ui.resolve(e)
+    const body = Markdown({ text: e.props.text })
+    return e.props.isFirstOfReply
+      ? Box({ flexDirection: 'row', marginTop: 1, children: [Text({ children: '● ' }), Box({ flexGrow: 1, children: body })] })
+      : Box({ paddingLeft: 2, marginTop: 1, children: body })
+  })
 }

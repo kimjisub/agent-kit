@@ -76,7 +76,7 @@
       "name": "quiet",
       "source": "./plugins/quiet",
       "description": "Hide tool call rows so the transcript shows only the conversation. Toggle with /quiet.",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "category": "productivity"
     }
   ]

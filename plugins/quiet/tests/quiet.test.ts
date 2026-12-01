@@ -62,6 +62,13 @@ const assistantMessage = () => ({
   viewport: VIEWPORT,
   props: { text: 'hello', isFirstOfReply: true },
 })
+const summaryMessage = (isFirstOfReply = false) => ({
+  surface: 'terminal' as const,
+  component: 'AssistantMessage' as const,
+  requestId: 'summary-1',
+  viewport: VIEWPORT,
+  props: { text: 'checked the logs', isFirstOfReply, isSummary: true as const },
+})
 const taskNotification = (isExpanded = false) => ({
   surface: 'terminal' as const,
   component: 'UserMessage' as const,
@@ -141,5 +148,19 @@ describe('quiet', () => {
     expect(isHidden(await $.ui.render(taskNotification()))).toBe(true)
     expect(isStock(await $.ui.render(taskNotification(true)))).toBe(true)
     expect(isStock(await $.ui.render(prompt()))).toBe(true)
+  })
+
+  test('draws summary blocks without the engine mark once on, and leaves them while off', async ($, on) => {
+    world(on)
+    await $.session.start(sessionStart)
+    expect(isStock(await $.ui.render(summaryMessage()))).toBe(true)
+    await $.command.run(quietCommand)
+    for (const first of [false, true]) {
+      const tree = await $.ui.render(summaryMessage(first))
+      expect(isStock(tree)).toBe(false)
+      expect(text(tree)).toContain('checked the logs')
+      expect(text(tree)).toContain('"type":"Markdown"')
+    }
+    expect(isStock(await $.ui.render(assistantMessage()))).toBe(true)
   })
 })
