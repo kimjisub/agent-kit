@@ -29,7 +29,8 @@ export const FONT_FAMILY = "ShowKo";
 export const PNG_WIDTH = 1400, PNG_SCALE = 2, IMAGE_MIN_TEXT = 18;
 // 이미지 한 장의 높이 상한(폭의 배수). 노트북 채팅 칸에 폭을 맞춰 띄웠을 때 끌지 않고 한 화면에 들어오는 4:3 가로다(1400 폭에서 1,050px).
 // 2026-12 에 1.36(1,900px)으로 찍은 1,100~1,900px 그림들을 받는 사람이 "잡고 끌어야 해서 손이 아프다"고 돌려보냈다.
-// 넘으면 주장 하나씩 여러 장으로 나누거나, 페이지로 올리고 그 첫 화면만 이 크기로 찍는다
+// 넘으면 주장 하나씩 여러 장으로 나누거나, 페이지로 올리고 그 첫 화면만 이 크기로 찍는다.
+// image.css 가 캔버스를 이 비율로 깔아(min-height 75vw) 짧은 장도 4:3 으로 나온다. 슬랙이 여러 장을 4:3 카드로 가운데만 잘라 보이기 때문이다
 export const IMAGE_MAX_RATIO = 0.75;
 
 /** @font-face for the bundled ShowKo weights as data URIs, and the kit's font tokens pointed at it first. */

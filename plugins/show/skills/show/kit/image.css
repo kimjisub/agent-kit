@@ -17,6 +17,10 @@ html[data-image] :is(h1, h2, h3) { text-wrap: balance; }
 html[data-image] .meta { font-size: var(--t-small); }
 /* 그림 한 장이 곧 문서다. 한 단을 폭 끝까지 쓰고 글줄 폭 제한을 푼다 */
 html[data-image] main { max-width: none; padding: 1.4rem 1.6rem 1.6rem; gap: 1rem; }
+/* 이미지는 늘 4:3 캔버스다(1400 폭이면 1400x1050). 슬랙은 한 메시지에 여러 장을 붙이면 장마다 4:3 카드에 꽉 채우고
+   가운데만 남겨 잘라 보인다. 그보다 넓은 장은 좌우가, 높은 장은 위아래가 잘린다. 짧은 내용은 캔버스 세로 가운데에 놓는다.
+   넘치면 png.mjs 가 ✗ image 로 짚는다 */
+html[data-image] main { box-sizing: border-box; min-height: 75vw; align-content: center; }
 html[data-image] :is(main, section, header) > :is(p, ul, ol, h1, h2), html[data-image] .sec-head > h2,
 html[data-image] figcaption, html[data-image] .lead, html[data-image] h1 { max-width: none; }
 html[data-image] header { gap: .4rem; }
@@ -27,8 +31,7 @@ html[data-image] figure:not(.pair figure) { display: flex; flex-direction: colum
 html[data-image] figure:not(.pair figure) > figcaption { order: -1; margin: 0; }
 html[data-image] :not(.pair) > :is(.pair, figure) + :is(.pair, figure) { margin-top: .6rem; }
 /* kit 의 막대와 와플은 숫자 띠(.kpi) 오른쪽 끝에 붙게 align-self: end 다. 세로 flex 인 그림 안에서는 왼쪽에 둔다 */
-html[data-image] figure:not(.pair figure) > :is(.ve-bars, .ve-waffle) { align-self: flex-start; }
-/* 전후 짝은 이미지에서도 나란히 선다. 문서의 칸 최소 폭 28rem 이 여기서는 840px 라 1400 폭에 두 칸이 안 들어가 늘 쌓였다.
+html[data-image] figure:not(.pair figure) > :is(.ve-bars, .ve-waffle) { align-self: flex-start; }/* 전후 짝은 이미지에서도 나란히 선다. 문서의 칸 최소 폭 28rem 이 여기서는 840px 라 1400 폭에 두 칸이 안 들어가 늘 쌓였다.
    나란히 두면 캡처가 절반 아래로 주는 짝은 kit.js 가 여전히 .stack 으로 쌓는다 */
 html[data-image] .pair:not(.stack) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html[data-image] h1 { line-height: 1.3; }
