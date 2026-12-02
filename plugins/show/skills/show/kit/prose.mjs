@@ -43,6 +43,11 @@ const ENDINGS = [
 const NOT_ENDING = /(?:포함|제외|정함)$/;
 // 영문 자판과 한글 두벌식에서 바로 칠 수 없는 글자. 받는 사람이 다시 쳐서 찾지 못하고, 글꼴에 따라 □ 가 된다
 const UNTYPABLE = /[·・「」『』←→↑↓⇐⇒⇔⟶–—―…“”‘’①-⑳❶-❿✓✔✗✘★☆※]/g;
+// 이미지에 넣지 않는 것: 바뀐 파일 경로, 출처 줄과 각주의 날짜, 일한 과정을 말하는 문장. 받는 사람은 머리가 찬 사람이라 안 본다
+const PATH = /(?<![\w@/])(?:[\w.-]+\/)*[\w-]+\.(?:m?js|cjs|tsx?|jsx|css|html|md|py|json|ya?ml|sh|go|rs|sql)\b/g;
+const NOT_PATH = /^(?:node|next|vue|nuxt|three|d3|chart|express|socket\.io)\.js$/i;
+const DATE = /\b20\d\d-\d\d-\d\d\b|\b\d{1,2}-\d{1,2}\s?(?:부터|까지)|\bKST\b/g;
+const PROCESS = /오탐|하나씩 대조|대조해 보니|읽기만 했|다시 재니|다시 쟀|다시 돌려 보|직접 확인했|확인했습니다|검증했습니다|검증:/g;
 // 문장과 글자를 셀 때 건너뛰는 자리: 코드, 인용, kit 이 그리는 결정 칸, 출처 줄
 const NOT_PROSE = new Set(["pre", "code", "kbd", "samp", "script", "style", "blockquote", "q", "fieldset", "ve-ask", "nav", "table"]);
 const textBut = (n, skip) => (n.text !== undefined ? (n.comment ? "" : decode(n.text)) : skip(n) ? " " : n.children.map((c) => textBut(c, skip)).join(""));
@@ -115,6 +120,17 @@ export function lookAtProse(html) {
   // 자판 밖 글자. 그림 속 라벨(SVG)까지 본다. 코드와 인용은 원문 그대로 둔다
   const odd = textBut(main, (k) => NOT_PROSE.has(k.name) || hasClass(k, "sources")).match(UNTYPABLE) ?? [];
   if (odd.length) { const by = {}; for (const ch of odd) by[ch] = (by[ch] ?? 0) + 1; found.push(`${odd.length} characters you cannot type on a keyboard (${Object.entries(by).map(([c, k]) => `${c} ${k}`).join(", ")}): write · as a comma, → as ->, … as ..., numbers as 1. 2., and drop 「」 and curly quotes`); }
+  // 이미지는 한 번 보고 끝나는 그림이라, 판단에 안 쓰이는 근거를 넣지 않는다(SKILL 핵심 원칙 4)
+  const htmlEl = find(doc, (n) => n.name === "html")[0];
+  if (htmlEl && "data-image" in htmlEl.attrs) {
+    const all = textBut(main, (k) => ["script", "style"].includes(k.name));
+    const paths = [...new Set((all.match(PATH) ?? []).filter((p) => !NOT_PATH.test(p)))];
+    const prov = find(main, (n) => hasClass(n, "meta") || hasClass(n, "foot")).map((n) => textBut(n, () => false)).join(" ");
+    const dates = [...new Set(prov.match(DATE) ?? [])];
+    const steps = [...new Set(all.match(PROCESS) ?? [])];
+    const what = [paths.length && `paths ${paths.slice(0, 3).join(", ")}`, dates.length && `dates in the source line or footnote ${dates.slice(0, 2).join(", ")}`, steps.length && `how the work was checked ("${steps.slice(0, 2).join('", "')}")`].filter(Boolean);
+    if (what.length) found.push(`the image carries what the reader does not use (${what.join("; ")}): cut file paths, commands, source and date lines, and sentences about how the work was done or checked. Keep a date only when the value depends on it`);
+  }
   for (const s of sections.values()) if (!s.visuals && s.words > LIMITS.section) found.push(`the section "${clip(s.title)}" has ${s.words} words and no figure`);
   if (!visuals && words > LIMITS.section) found.push(`the page has ${words} words and no figure`);
   else if (visuals && words / visuals > LIMITS.perFigure) found.push(`${Math.round(words / visuals)} words per figure across the page (${words} words, ${visuals} figures); draw what the prose is carrying, or cut it`);
