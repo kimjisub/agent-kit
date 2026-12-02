@@ -156,7 +156,7 @@ node <스킬 폴더>/kit/render.mjs report.src.html --pdf  # report.html 에 PDF
 ```
 
 - `✗` 줄을 모두 고치고, Page 줄에 캡션 없는 그림이 없는지 본다. 원본을 작게 고치고 다시 렌더한다. 페이지 전체를 다시 쓰지 않는다
-- `✗ text:` 줄은 그림이 받을 정보가 글에 남은 자리다(문장 하나의 숫자 셋, 화살표 둘, 버전 셋, 긴 문단, 그림 없는 절). [forms §성격 표](catalogs/forms.md#성격-표) 에서 그 정보의 부품으로 옮긴다. 글이 주인공인 절에만 `data-prose` 를 단다
+- `✗ text:` 줄은 그림이 받을 정보가 글에 남은 자리다(문장 하나의 숫자 셋, 화살표 둘, 버전 셋, 긴 문단, 그림 없는 절). [forms §성격 표](catalogs/forms.md#성격-표) 에서 그 정보의 부품으로 옮긴다. 글이 주인공인 절에만 `data-prose` 를 단다. 어미가 섞인 페이지(`sentence endings mix`)와 자판 밖 글자(`characters you cannot type`)도 이 줄로 나오고, 고치는 법은 [style §글](catalogs/style.md#글)이다
 - 이미지 출구면 시트 대신 찍은 PNG 를 연다. `✗ font:` 는 기기 글꼴로 그린 글자라 한글 글꼴이 없는 서버에서 □ 가 된다. 확인 절차는 [output §이미지로 건네기](steps/60-output.md#이미지로-건네기)
 - 시트(`*.sheet.png`)를 이미지로 한 번 연다. 첫 화면만 보고 Step 0 의 병목이 풀리나. 처음 보는 사람의 눈으로 맨 위만 읽고 무엇이 결론인지 말할 수 있는지 본다. 안 되면 순서나 그림이 틀렸다
 - 그림마다 주장을 말하고 동작을 그렸나. 흔한 템플릿처럼 보이지 않나
@@ -230,7 +230,7 @@ node <스킬 폴더>/kit/render.mjs report.src.html --pdf  # report.html 에 PDF
 | `kit/vega.mjs`, `kit/vega.css`, `vendor/vega.mjs` | `<figure>` 안의 `<script type="application/vnd.vegalite+json">` 을 렌더 때 SVG 로 그린다. 페이지마다 자식 프로세스 하나로 그리고, 하나짜리 그림은 넓은 판과 휴대폰 판 둘, `data.url` 은 원본 폴더의 파일만 읽는다. 색은 페이지 토큰, 표시마다 hover 값. Vega 6.4, Vega-Lite 6.5 번들(BSD-3, `vendor/VEGA-LICENSE`), 다시 만드는 법은 `vega.mjs` 머리 주석 | render 가 차트가 있으면 부르고 넣는다 |
 | `kit/forms.mjs`, `kit/forms.css` | show 의 데이터 태그. 추세 `<ve-line>`, 전후 `<ve-shift>`, 타임라인 `<ve-timeline>`, 나무 `<ve-tree>`, 행렬 `<ve-matrix>`, 2x2 `<ve-quad>`, 순서도 `<ve-seq>` 의 좌표를 계산해 그리고, 범위 대조 `<ve-scope>` 를 세 칸으로 그린다 | render 가 그 태그가 있으면 넣는다 |
 | `kit/map-embed.mjs` | `<ve-map project mark new>` 자리에 공용 공간의 프로젝트 지도(`<figure data-map>`)를 끼우고, `data-node` 가 mark 에 든 상자를 강조, new 에 든 상자를 점선으로 칠한다. 없는 상자 이름은 오류 | 지도 그림과 범례 한 줄 |
-| `kit/prose.mjs` | render 가 부르는 글 검사. 문장 하나에 단위 붙은 숫자 셋, 화살표 둘, 버전 셋, 60 어절 넘는 문단, 일곱 항목 넘는 목록, 그림 없는 절, 그림 하나당 140 어절 넘는 페이지, 첫 화면(머리말, 출처 줄 제외)의 코드 식별자, 커밋 해시, 만든 양(커밋, 파일, 줄, PR, 토큰, 에이전트, 통과한 테스트 수)을 찾는다. `node kit/prose.mjs page.html` 로 따로도 돈다 | `✗ text:` 줄 |
+| `kit/prose.mjs` | render 가 부르는 글 검사. 문장 하나에 단위 붙은 숫자 셋, 화살표 둘, 버전 셋, 60 어절 넘는 문단, 일곱 항목 넘는 목록, 그림 없는 절, 그림 하나당 140 어절 넘는 페이지, 첫 화면(머리말과 바로 뒤의 숫자 카드, 출처 줄 제외)의 코드 식별자, 커밋 해시, 만든 양(커밋, 파일, 줄, PR, 토큰, 에이전트, 통과한 테스트 수, 빌드 결과), 완결 문장(제목, 문단, 캡션)의 어미 혼용, 자판 밖 글자(가운뎃점, 낫표, 특수 화살표, 말줄임표)를 찾는다. `node kit/prose.mjs page.html` 로 따로도 돈다 | `✗ text:` 줄 |
 | `kit/show.css` | 한글 글꼴, 표준 문서 모양(흰 바탕 한 단, 장식 없음), 보고와 증거 부품, diff 모양, 좁은 화면과 A4 인쇄(쪽 번호, 접힌 것 펼치기, 표 머리줄 되풀이). 둘째 쪽부터의 쪽 머리는 render 가 `<title>` 로 단다 | render 가 늘 넣는다 |
 | `kit/compare.js` | `.pair[data-compare]` 위에 나란히, 슬라이더, 차이 막대를 단다. 두 그림의 픽셀 크기가 다르면 겹쳐 보기를 끈다 | render 가 짝이 있으면 넣는다 |
 | `kit/report-nav.js` | `h2` 와 `h3` 로 왼쪽 목차를 세우고 분량, 남은 결정, 지금 위치를 보인다. 넓은 화면에서는 맨 아래에 「보내기」 를 둔다 | render 가 `h2` 둘 이상이면 넣는다 |

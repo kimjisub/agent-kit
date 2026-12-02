@@ -52,7 +52,7 @@ export function expandAsk(n, { errors, warnings, where, ids, k, total, claims = 
     const def = "default" in o.attrs;
     const pics = media(o), words_ = o.children.filter((c) => !pics.includes(c)).map(serialize).join("").trim();
     const pic = pics.length ? `<span class="opt-media">${pics.map(serialize).join("")}</span>` : "";
-    return `<label class="opt${pic ? " has-media" : ""}">${pic}<input type="${multi ? "checkbox" : "radio"}" name="${esc(id)}" value="${esc(o.attrs.value ?? "")}"${data}><span class="opt-body"><span class="opt-label">${words_}</span>${def ? '<span class="sug">추천</span>' : ""}${o.attrs.note ? `<small>${esc(o.attrs.note)}</small>` : ""}${cost.length ? `<span class="opt-cost">${cost.join(" · ")}</span>` : ""}</span></label>`;
+    return `<label class="opt${pic ? " has-media" : ""}">${pic}<input type="${multi ? "checkbox" : "radio"}" name="${esc(id)}" value="${esc(o.attrs.value ?? "")}"${data}><span class="opt-body"><span class="opt-label">${words_}</span>${def ? '<span class="sug">추천</span>' : ""}${o.attrs.note ? `<small>${esc(o.attrs.note)}</small>` : ""}${cost.length ? `<span class="opt-cost">${cost.join(", ")}</span>` : ""}</span></label>`;
   }).join("");
   const legend = total > 1 ? `결정 <b>${k}</b> / ${total}` : "결정";
   const fig = lead.length ? `<div class="ask-fig">${lead.map(serialize).join("")}</div>` : "";

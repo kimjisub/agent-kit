@@ -2,7 +2,8 @@
 //   문장 하나에 단위가 붙은 숫자가 셋 이상, 화살표가 둘 이상, 버전이 셋 이상이면 그 정보는 그림의 몫이다
 //   문단이 길거나, 절에 그림이 하나도 없거나, 페이지 전체에 그림 하나당 글이 많으면 글이 그림을 대신하고 있다
 //   첫 화면(<main> 의 <header>)에 코드 식별자(<code>)나 커밋 해시가 있으면 처음 보는 사람이 결론을 못 읽는다
-//   첫 화면이 만든 양(커밋, 파일, 줄, PR, 토큰, 에이전트, 통과한 테스트 수)을 세면 무엇이 달라졌는지가 빠진다
+//   첫 화면(머리말과 바로 뒤의 숫자 카드)이 만든 양(커밋, 파일, 줄, PR, 토큰, 에이전트, 통과한 테스트 수, 빌드 결과)을 세면 무엇이 달라졌는지가 빠진다
+//   완결 문장(제목, 문단, 캡션)의 어미가 섞이거나(~입니다, ~한다, ~함), 자판으로 칠 수 없는 글자(·, 「」, →, …)가 있으면 받는 사람이 먼저 그것을 본다
 // 접힌 원자료(<details>), 근거 절(.sources), 작업자용 절(#internal), 결정 블록, 그리고 data-prose 를 단 곳은 세지 않는다.
 // 글이 주인공인 페이지(에세이, 대필 초안)는 그 절이나 <main> 에 data-prose 를 단다.
 import { decode, find, hasClass, kids, parseHtml } from "./html.mjs";
@@ -30,8 +31,21 @@ const OUTPUT = new RegExp([
   String.raw`(?:PR|풀 ?리퀘스트)\s?${Q}\s?(?:개|건)`, String.raw`${Q}\s?(?:개|건)?의?\s?(?:PR|pull requests?)`,
   String.raw`${Q}\s?(?:토큰|tokens?)`, String.raw`토큰\s?${Q}`,
   String.raw`(?:서브)?(?:에이전트|agents?)\s?${Q}\s?(?:개|명)(?=(?:를|을|로|가|이)?\s?(?:병렬|돌려|투입|동원|써))`, String.raw`${Q}\s?(?:개|명)의?\s?(?:서브)?(?:에이전트|agents?)(?=(?:를|로|가)?\s?(?:병렬|돌려|투입|동원|써))`,
-  String.raw`(?:테스트|tests?)\s?${Q}\s?개?(?=(?:가|를|이)?\s?(?:모두\s?)?(?:통과|pass))`, String.raw`${Q}\s?개?의?\s?(?:테스트|tests?)(?=(?:가|를|이)?\s?(?:모두\s?)?(?:통과|pass))`,
+  String.raw`(?:테스트|tests?)\s?${Q}\s?(?:개|스위트|suites?|케이스|cases?)?\s?(?=(?:가|를|이)?\s?(?:모두\s?)?(?:통과|pass))`, String.raw`${Q}\s?(?:개|스위트)?의?\s?(?:테스트|tests?)(?=(?:가|를|이)?\s?(?:모두\s?)?(?:통과|pass))`,
+  String.raw`${Q}\s?(?:->|→)\s?${Q}\s?줄`, String.raw`(?:빌드|타입\s?체크|린트|typecheck|build|lint)[^\d\n]{0,12}\d+\s?/\s?\d+`,
 ].map((s) => String.raw`(?<![\w.])(?:${s})`).join("|"), "gi");
+// 완결 문장의 어미. 앞에서부터 맞춰 본다(~니다 가 ~다 보다 먼저). 표 칸, 목록 줄, 라벨은 명사로 닫으니 세지 않는다
+const ENDINGS = [
+  ["~입니다", /(?:니다|세요|까요|어요|아요|해요|예요|에요|네요|군요)$/],
+  ["~한다", /[가-힣]다$/],
+  ["~함", /(?:[았었였했됐겠]음|[가-힣][함됨]|없음|있음|않음|남음|보임|아님)$/],
+];
+const NOT_ENDING = /(?:포함|제외|정함)$/;
+// 영문 자판과 한글 두벌식에서 바로 칠 수 없는 글자. 받는 사람이 다시 쳐서 찾지 못하고, 글꼴에 따라 □ 가 된다
+const UNTYPABLE = /[·・「」『』←→↑↓⇐⇒⇔⟶–—―…“”‘’①-⑳❶-❿✓✔✗✘★☆※]/g;
+// 문장과 글자를 셀 때 건너뛰는 자리: 코드, 인용, kit 이 그리는 결정 칸, 출처 줄
+const NOT_PROSE = new Set(["pre", "code", "kbd", "samp", "script", "style", "blockquote", "q", "fieldset", "ve-ask", "nav", "table"]);
+const textBut = (n, skip) => (n.text !== undefined ? (n.comment ? "" : decode(n.text)) : skip(n) ? " " : n.children.map((c) => textBut(c, skip)).join(""));
 const wordsOf = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const clip = (s) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > 36 ? `${t.slice(0, 36)}...` : t; };
 
@@ -79,9 +93,28 @@ export function lookAtProse(html) {
     const hashes = raw(header).match(HASH) ?? [];
     const ids = [...new Set([...codes, ...hashes])];
     if (ids.length) found.push(`the first screen carries code identifiers (${ids.slice(0, 4).join(", ")}): a reader who was not in the work cannot read them. Say what each one is in the reader's words, and move the identifiers to the sources or a <details>`);
-    const counts = [...new Set((raw(header).replace(/\s+/g, " ").match(OUTPUT) ?? []).map((s) => s.trim()))];
+    // 머리말 바로 뒤에 붙은 숫자 카드(이미지 골격의 .stats)도 첫 화면이다. 거기서 테스트 수와 줄 수를 세는 일이 가장 잦았다
+    const rest = kids(main).slice(kids(main).indexOf(header) + 1), cards = [];
+    for (const k of rest) { if (hasClass(k, "stats") || hasClass(k, "kpis")) cards.push(k); else break; }
+    const counts = [...new Set(([header, ...cards].map(raw).join(" ").replace(/\s+/g, " ").match(OUTPUT) ?? []).map((s) => s.trim()))];
     if (counts.length) found.push(`the first screen counts output (${counts.slice(0, 5).join(", ")}${counts.length > 5 ? ` and ${counts.length - 5} more` : ""}): how much was made says nothing about what changed. Say what changed for whom, and move the counts to the sources or a <details>`);
   }
+  // 완결 문장의 어미가 하나인가. 제목, 문단, 캡션만 본다. 근거 절과 접힌 칸은 원문 인용이 많아 뺀다
+  const slots = [];
+  const collect = (n) => { for (const c of kids(n)) { if (skipped(c) || NOT_PROSE.has(c.name) || c.name === "svg" || hasClass(c, "meta") || hasClass(c, "eyebrow")) continue; if (["h1", "p", "figcaption"].includes(c.name)) slots.push(textBut(c, (k) => NOT_PROSE.has(k.name) || hasClass(k, "fig-n") || hasClass(k, "chip"))); else collect(c); } };
+  collect(main);
+  const tally = ENDINGS.map(([name]) => ({ name, n: 0, ex: "" }));
+  for (const slot of slots) for (const piece of slot.split(/(?<=[.!?])\s+/)) {
+    const t = piece.replace(/\s+/g, " ").trim().replace(/[\s.!?)"'\]]+$/, "");
+    if (wordsOf(t) < 3 || NOT_ENDING.test(t)) continue;
+    const i = ENDINGS.findIndex(([, re]) => re.test(t));
+    if (i >= 0) { tally[i].n++; tally[i].ex ||= t; }
+  }
+  const used = tally.filter((t) => t.n);
+  if (used.length > 1) { const few = [...used].sort((a, b) => a.n - b.n)[0]; found.push(`sentence endings mix (${used.map((t) => `${t.name} ${t.n}`).join(", ")}; "${clip(few.ex)}"): write every sentence of the page with one ending (~입니다 unless the conversation set another), and close cells, list lines and labels with a noun, not with ~함 or ~됨`); }
+  // 자판 밖 글자. 그림 속 라벨(SVG)까지 본다. 코드와 인용은 원문 그대로 둔다
+  const odd = textBut(main, (k) => NOT_PROSE.has(k.name) || hasClass(k, "sources")).match(UNTYPABLE) ?? [];
+  if (odd.length) { const by = {}; for (const ch of odd) by[ch] = (by[ch] ?? 0) + 1; found.push(`${odd.length} characters you cannot type on a keyboard (${Object.entries(by).map(([c, k]) => `${c} ${k}`).join(", ")}): write · as a comma, → as ->, … as ..., numbers as 1. 2., and drop 「」 and curly quotes`); }
   for (const s of sections.values()) if (!s.visuals && s.words > LIMITS.section) found.push(`the section "${clip(s.title)}" has ${s.words} words and no figure`);
   if (!visuals && words > LIMITS.section) found.push(`the page has ${words} words and no figure`);
   else if (visuals && words / visuals > LIMITS.perFigure) found.push(`${Math.round(words / visuals)} words per figure across the page (${words} words, ${visuals} figures); draw what the prose is carrying, or cut it`);

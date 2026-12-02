@@ -104,7 +104,7 @@
 </figure>
 ```
 
-표시는 `key`, `hot`, `async`, `new`, `gone`. `data-s` 와 `data-ref` 는 직접 그린 부분과 같이 동작하고, `data-s` 가 있는 화살표마다 재생 점이 생긴다. 화살표 라벨은 12자 안팎까지. 렌더 오류는 줄을 짚는다(`line 42 <ve-bar>: value="-3" is negative`).
+표시는 `key`, `hot`, `async`, `new`, `gone`. `key` 는 그림의 주장을 싣는 상자 하나에만 단다. 단계가 한 행에 다 안 들어가면 다음 행도 1열에서 시작한다(`at="4 2"`, `"3 2"` 로 되돌아오지 않는다). `data-s` 와 `data-ref` 는 직접 그린 부분과 같이 동작하고, `data-s` 가 있는 화살표마다 재생 점이 생긴다. 화살표 라벨은 12자 안팎까지. 렌더 오류는 줄을 짚는다(`line 42 <ve-bar>: value="-3" is negative`).
 
 ## Vega-Lite 차트
 
