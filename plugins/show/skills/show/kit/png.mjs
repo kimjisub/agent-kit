@@ -13,7 +13,7 @@
 //     이미지 페이지(<html data-image>)는 render 가 이미 넣었고, 그 밖의 페이지는 여기서 넣는다. 바깥 요청은 없다
 //   - 검사: 글자마다 실제로 그린 글꼴을 브라우저에 물어(CDP CSS.getPlatformFontsForNode) 기기 글꼴로 그린 글자를 ✗ 로 낸다.
 //     한글 글꼴이 없는 서버에서는 그 글자가 □ 가 된다. 이미지 페이지면 18px 보다 작은 글과, 줄을 안 바꾸는 라벨이 제 칸을 넘는 것도 낸다
-//   - 이미지 페이지가 페이지로 가야 할 크기면 ✗ image 를 낸다. 높이가 폭의 1.36배(1400 폭에서 1,900px) 초과, 폭 400px 넘는 캡처 넷 이상,
+//   - 이미지 페이지가 페이지로 가야 할 크기면 ✗ image 를 낸다. 높이가 폭의 0.75배(1400 폭에서 1,050px) 초과, 폭 400px 넘는 캡처 넷 이상,
 //     data-decide 를 단 결정 넷 이상. 그때는 링크 페이지로 올리고 그 첫 화면을 찍은 그림과 주소를 함께 건넨다.
 //     받는 사람이 링크를 못 여는 메신저면 주장 하나씩 이미지 둘로 나눈다
 //
@@ -27,9 +27,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 export const FONT_FAMILY = "ShowKo";
 export const PNG_WIDTH = 1400, PNG_SCALE = 2, IMAGE_MIN_TEXT = 18;
-// 이미지 한 장의 높이 상한(폭의 배수). 채팅 칸과 휴대폰에서 한 번에 읽히는 높이다(1400 폭에서 1,900px). 2026-11 에 agent 맥의
-// 이미지 19장은 768~1602px 가 열일곱, 2481px(전후 사진 세 쌍) 하나, 3589px(카드 26장) 하나였고 뒤의 둘만 넘는다
-export const IMAGE_MAX_RATIO = 1.36;
+// 이미지 한 장의 높이 상한(폭의 배수). 노트북 채팅 칸에 폭을 맞춰 띄웠을 때 끌지 않고 한 화면에 들어오는 4:3 가로다(1400 폭에서 1,050px).
+// 2026-12 에 1.36(1,900px)으로 찍은 1,100~1,900px 그림들을 받는 사람이 "잡고 끌어야 해서 손이 아프다"고 돌려보냈다.
+// 넘으면 주장 하나씩 여러 장으로 나누거나, 페이지로 올리고 그 첫 화면만 이 크기로 찍는다
+export const IMAGE_MAX_RATIO = 0.75;
 
 /** @font-face for the bundled ShowKo weights as data URIs, and the kit's font tokens pointed at it first. */
 export function fontFaceCss() {

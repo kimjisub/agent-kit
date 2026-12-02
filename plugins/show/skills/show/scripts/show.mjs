@@ -504,7 +504,7 @@ function terminalColumns(pid = process.ppid) {
 }
 
 const SURFACE_NOTE = {
-  image: 'show: 그림이 받을 답(숫자 셋 이상, 단계 넷 이상, 구조, 전후, 큰 작업의 완료 보고)은 show 의 이미지 페이지를 `show.mjs work <주제>` 폴더에서 PNG 로 찍고 publish 해, `![제목](<PNG 절대 경로>)` 한 줄과 그 아래 웹 주소(PNG_PUBLIC) 한 줄로 건넵니다. 로컬 경로가 안 열리는 자리에서는 웹 주소로 봅니다. 글은 결론과 할 일 1~3줄로 둡니다. 터미널 보기여도 같습니다. inline-images mod 가 있으면 터미널에 그려지고 없으면 채팅 보기에서 봅니다. `show.mjs surface` 의 COLUMNS 가 80 미만이고 터미널에서 읽는 사용자면 `--width 800` 으로 찍습니다. 세로 1,900px 를 넘거나 결정이 넷 이상인 보고, 조사와 계획 리뷰는 페이지로 올리고 그 첫 화면 그림과 주소를 함께 건넵니다.',
+  image: 'show: 그림이 받을 답(숫자 셋 이상, 단계 넷 이상, 구조, 전후, 큰 작업의 완료 보고)은 show 의 이미지 페이지를 `show.mjs work <주제>` 폴더에서 PNG 로 찍고 publish 해, `![제목](<PNG 절대 경로>)` 한 줄과 그 아래 웹 주소(PNG_PUBLIC) 한 줄로 건넵니다. 로컬 경로가 안 열리는 자리에서는 웹 주소로 봅니다. 글은 결론과 할 일 1~3줄로 둡니다. 터미널 보기여도 같습니다. inline-images mod 가 있으면 터미널에 그려지고 없으면 채팅 보기에서 봅니다. `show.mjs surface` 의 COLUMNS 가 80 미만이고 터미널에서 읽는 사용자면 `--width 800` 으로 찍습니다. 세로 1,050px 를 넘거나 결정이 넷 이상인 보고, 조사와 계획 리뷰는 페이지로 올리고 그 첫 화면 그림과 주소를 함께 건넵니다.',
   'orca-native-chat': 'show: 이 세션은 Orca 가 직접 돌리는 채팅입니다. 그림은 Orca 의 orca-chat-visuals 스킬대로 ORCA_CHAT_SCRATCH_DIR 에 HTML 을 두고 ::orca-visual 줄로 답 안에 띄웁니다. 그 그림은 네트워크를 못 쓰므로 결정과 의견을 받을 보고는 show 링크로 건넵니다.',
 };
 const noteKey = (kind) => (kind === 'orca-native-chat' ? kind : 'image');
