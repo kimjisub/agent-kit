@@ -573,7 +573,7 @@ def main():
     if args.stage in ("lenses", "stage1"):
         cache = load_cache()
         if not members:
-            # 실행 한 번에만 쓰는 --model(예: professionalify 가 agy 를 Hydrogen 으로 부를 때)은 캐시에 남기지 않는다.
+            # 실행 한 번에만 쓰는 --model(예: professionalify 가 agy 를 Neon 으로 고정해 부를 때)은 캐시에 남기지 않는다.
             # 남기면 다음 council 이 그 모델로 돈다. 위원 모델을 바꿔 두려면 members --model 을 쓴다.
             if args.refresh or not cache_fresh(cache):
                 cache = detect(ALL_MEMBERS, {}, args.chair)

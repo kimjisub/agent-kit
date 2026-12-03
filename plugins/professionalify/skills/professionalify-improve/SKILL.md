@@ -71,7 +71,7 @@ professionalify 는 산출물을 재고 고치는 지식(16축의 신호와 처�
 
 ### Step 3. 고치기
 
-먼저 지운다(핵심 원칙 1). 남기면 그 축 improve.md 의 처방으로 고친다. 화면 요소의 자리를 옮기는 것도 같다. 옮기기 전에 그 버튼이 그 화면에 있어야 하는지부터 본다.
+먼저 지운다(핵심 원칙 1). 남기면 그 축 improve.md 의 처방으로 무엇을 어떻게 고칠지 정한다. 한국어 문장은 professionalify [steps/cross-model.md](../professionalify/steps/cross-model.md) 의 교차 쓰기대로 Gemini 4 Neon 이 쓰고, 본 세션은 받은 글의 사실과 규칙을 검사한다. 화면 요소의 자리를 옮기는 것도 같다. 옮기기 전에 그 버튼이 그 화면에 있어야 하는지부터 본다.
 
 ### Step 4. 전수 검사
 
