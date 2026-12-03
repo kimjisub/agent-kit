@@ -27,7 +27,7 @@
       "name": "professionalify",
       "source": "./plugins/professionalify",
       "description": "Measure and raise the professionalism of documents, slides, charts, diagrams and UI copy along 16 axes, and turn every correction into an axis rule with a companion skill. Docs are in Korean.",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "category": "productivity"
     },
     {
