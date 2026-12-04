@@ -4,6 +4,8 @@ import type { EngineInterface, Register, RenderInput } from 'claude-code'
 
 const COMMAND = 'quiet'
 const STORE_KEY = 'enabled'
+// A local picture in markdown: another mod (inline-images) draws it under the block.
+const PICTURE = /!\[[^\]]*\]\(<?\/[^)>\n]+\.(?:png|jpe?g|gif|webp)>?\)/i
 
 // Module variables start over on every load, so the stored choice is read lazily.
 let quiet: boolean | undefined
@@ -69,7 +71,8 @@ export const register: Register = on => {
   // The engine marks a summary block with a faint ` · summary`, even on a rewritten text;
   // only a tree of the hook's own draws without it. ctrl+o still shows the stored text.
   on('ui.render', { component: 'AssistantMessage', props: { isSummary: true } }, async ($, e, next) => {
-    if (!(await isQuiet($))) return next(e)
+    // A block holding a picture goes on to the hooks beneath, so the picture is drawn; it keeps the mark.
+    if (!(await isQuiet($)) || PICTURE.test(e.props.text)) return next(e)
     const { Box, Text, Markdown } = $.ui.resolve(e)
     const body = Markdown({ text: e.props.text })
     return e.props.isFirstOfReply

@@ -69,14 +69,14 @@
       "name": "inline-images",
       "source": "./plugins/inline-images",
       "description": "Draw local images in the terminal: under a reply that links one, and under the Read call that opened one. /image-size changes their size.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "productivity"
     },
     {
       "name": "quiet",
       "source": "./plugins/quiet",
       "description": "Hide tool call rows so the transcript shows only the conversation. Toggle with /quiet.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "category": "productivity"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "inline-images",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Draw local images in the terminal: under a reply that links one, and under the Read call that opened one. /image-size changes their size.",
   "author": {
     "name": "Jisub Kim",

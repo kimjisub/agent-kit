@@ -150,6 +150,15 @@ describe('quiet', () => {
     expect(isStock(await $.ui.render(prompt()))).toBe(true)
   })
 
+  test('passes a summary block holding a local picture to the hooks beneath', async ($, on) => {
+    world(on)
+    await $.session.start(sessionStart)
+    await $.command.run(quietCommand)
+    const block = summaryMessage()
+    const tree = await $.ui.render({ ...block, props: { ...block.props, text: 'see ![chart](/tmp/chart.png)' } })
+    expect(isStock(tree)).toBe(true)
+  })
+
   test('draws summary blocks without the engine mark once on, and leaves them while off', async ($, on) => {
     world(on)
     await $.session.start(sessionStart)
