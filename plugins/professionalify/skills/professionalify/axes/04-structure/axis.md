@@ -6,7 +6,7 @@
 
 ## 켜지는 조건
 
-문서 단위 요청이면 켠다. 이 축은 축 1보다 먼저 본다. 문장 조각, 슬랙 한 줄, 회의록(시간순 로그)은 끈다. 슬라이드는 축 11이 구조를 다루니 여기서는 개조식 비율을 끄고 두괄식만 본다. 어느 경우든 헤더 형태는 SKILL.md 다듬기 3의 기본 검사가 문서마다 보므로, 이 축을 일부만 켤 때도 빠지지 않는다. 내부 방향성 문서는 "전략 위, 기술 아래" 순서를 반드시 본다.
+문서 단위 요청이면 켠다. 이 축은 축 1보다 먼저 본다. 문장 조각, 슬랙 한 줄, 회의록(시간순 로그)은 끈다. 슬라이드는 축 11이 구조를 다루니 여기서는 개조식 비율을 끄고 두괄식과 섹션을 무엇으로 나눴는지(체계를 부품별로 나눠 소개)만 본다. 어느 경우든 헤더 형태는 SKILL.md 다듬기 3의 기본 검사가 문서마다 보므로, 이 축을 일부만 켤 때도 빠지지 않는다. 내부 방향성 문서는 "전략 위, 기술 아래" 순서를 반드시 본다.
 
 ## 왜
 
@@ -23,6 +23,6 @@ Minto의 피라미드 원칙은 답을 맨 위에 두고, 모든 상위 아이�
 
 ## 읽기 순서
 
-[measure.md](measure.md)의 불릿+표 비율과 키워드 빈도를 먼저 재고, 처음 1쪽만 읽고 결정이 되는지 묻는다. 장 사이의 겹침은 [scripts/section-overlap.py](scripts/section-overlap.py)로 뽑는다. 개선은 [improve.md](improve.md)의 원칙과 고치는 순서를 읽고, 그 표에서 측정에 걸린 신호의 소제목과 같은 상황 파일만 연다. 불릿과 표가 많으면 [improve/format.md](improve/format.md), 헤더가 문장이면 [improve/headers.md](improve/headers.md), 강연이나 회의 정리면 [improve/transcripts.md](improve/transcripts.md), 장 순서를 다시 짜면 [improve/order.md](improve/order.md)와 [improve/references.md](improve/references.md)다. 실제 전후 모양은 [examples.md](examples.md)에 있다. 재배열은 그 파일의 방향성 문서 사례를 보고 절 참조를 어떻게 맞췄는지 확인한다.
+[measure.md](measure.md)의 불릿+표 비율과 키워드 빈도를 먼저 재고, 처음 1쪽만 읽고 결정이 되는지 묻는다. 장 사이의 겹침은 [scripts/section-overlap.py](scripts/section-overlap.py)로 뽑는다. 개선은 [improve.md](improve.md)의 원칙과 고치는 순서를 읽고, 그 표에서 측정에 걸린 신호의 소제목과 같은 상황 파일만 연다. 불릿과 표가 많으면 [improve/format.md](improve/format.md), 헤더가 문장이면 [improve/headers.md](improve/headers.md), 강연이나 회의 정리면 [improve/transcripts.md](improve/transcripts.md), 장 순서를 다시 짜면 [improve/order.md](improve/order.md)와 [improve/references.md](improve/references.md)다. 실제 전후 모양은 [examples.md](examples.md)의 표에서 상황에 맞는 파일을 연다. 재배열은 [examples/order-grouping.md](examples/order-grouping.md)의 방향성 문서 사례를 보고 절 참조를 어떻게 맞췄는지 확인한다.
 
 변경 이력 파일(`intent.md`)이 있으면 거기에 이 축의 변경 이력이 있다.
