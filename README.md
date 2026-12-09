@@ -8,7 +8,7 @@ How I work with coding agents, packed as plugins you can install one at a time. 
 
 | Plugin | What it does |
 |---|---|
-| [show](plugins/show) | When an agent's result or intent is hard to follow as text, finds where the reader gets stuck and builds one HTML page that unblocks it: drawn diagrams, step playback, live what-if figures, real screenshots, diffs. Decisions picked on the page go straight back to the session |
+| [show](https://github.com/kimjisub/show) | When an agent's result or intent is hard to follow as text, finds where the reader gets stuck and builds one HTML page that unblocks it: drawn diagrams, step playback, live what-if figures, real screenshots, diffs. Decisions picked on the page go straight back to the session. Lives in its own repository |
 | [docs](plugins/docs) | Writes proposals, quotes, reports, slide decks, manuals, specs and handbooks as one HTML file and renders a PDF. Content kind, layout (A4, slides, screen chapters) and brand are picked separately |
 | [professionalify](plugins/professionalify) | Measures and raises the professionalism of documents, slides, charts, diagrams and UI copy along 16 axes, and absorbs each piece of feedback back into the axis docs |
 | [meeting-notes](plugins/meeting-notes) | Turns a meeting transcript into one notes folder: decisions and actions first, agenda order, PDF, and a numbered question list instead of guesses |
@@ -33,7 +33,7 @@ Claude Code: add the marketplace once, then install what you want.
 
 Or install one plugin directly, answering `y` to add the marketplace: `/plugin install docs --marketplace kimjisub/agent-kit`. From a shell, use `claude plugin install docs@jisub`. Update later with `/plugin marketplace update jisub`.
 
-Other agents (Hermes, Codex, Gemini CLI) take the skill folder alone. Each skill lives at `plugins/<name>/skills/<name>/` and is a plain `SKILL.md` folder: copy it into the agent's skills folder, or use the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add kimjisub/agent-kit --skill show`. Skills describe actions (read a file, ask the user, start a subagent) rather than one agent's tool names, and anything that differs per machine (where pages are served, how files are opened, which recorder or browser tool) is left to the environment's own instructions.
+Other agents (Hermes, Codex, Gemini CLI) take the skill folder alone. Each skill lives at `plugins/<name>/skills/<name>/` and is a plain `SKILL.md` folder: copy it into the agent's skills folder, or use the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add kimjisub/agent-kit --skill docs`. show lives in [its own repository](https://github.com/kimjisub/show): `npx skills add kimjisub/show`. Skills describe actions (read a file, ask the user, start a subagent) rather than one agent's tool names, and anything that differs per machine (where pages are served, how files are opened, which recorder or browser tool) is left to the environment's own instructions.
 
 ## Layout
 
@@ -45,7 +45,7 @@ plugins/<name>/skills/<name>/     the skill itself (SKILL.md and its folders)
 
 ## License
 
-MIT. Third-party parts keep their own notice next to them (`plugins/show/skills/show/kit/LICENSE`, `plugins/show/skills/show/kit/vendor/VEGA-LICENSE`, `plugins/professionalify/skills/professionalify/axes/01-ai-slop/sources/LICENSE-humanize-korean`).
+MIT. Third-party parts keep their own notice next to them (`plugins/professionalify/skills/professionalify/axes/01-ai-slop/sources/LICENSE-humanize-korean`).
 
 ---
 
@@ -55,7 +55,7 @@ MIT. Third-party parts keep their own notice next to them (`plugins/show/skills/
 
 | 플러그인 | 하는 일 |
 |---|---|
-| [show](plugins/show) | AI 가 한 일과 의도를 글만으로 이해하기 어려울 때, 읽는 사람이 막히는 자리를 찾아 그 자리를 푸는 HTML 한 장을 만듭니다. 직접 그린 구조도, 단계 재생, 값을 바꿔 보는 그림, 실제 화면, diff 를 씁니다. 페이지에서 고른 결정은 그대로 작업 세션에 돌아갑니다 |
+| [show](https://github.com/kimjisub/show) | AI 가 한 일과 의도를 글만으로 이해하기 어려울 때, 읽는 사람이 막히는 자리를 찾아 그 자리를 푸는 HTML 한 장을 만듭니다. 직접 그린 구조도, 단계 재생, 값을 바꿔 보는 그림, 실제 화면, diff 를 씁니다. 페이지에서 고른 결정은 그대로 작업 세션에 돌아갑니다. 저장소가 따로 있습니다 |
 | [docs](plugins/docs) | 제안서, 견적서, 보고서, 발표 자료, 매뉴얼, 명세, 핸드북을 HTML 한 벌로 쓰고 PDF 로 뽑습니다. 내용 종류, 레이아웃(A4, 슬라이드, 화면 장 문서), 브랜드를 따로 고릅니다 |
 | [professionalify](plugins/professionalify) | 문서, 슬라이드, 차트, 다이어그램, 화면 문구의 전문성을 16개 축으로 재고 높이며, 받은 지적을 축 문서에 흡수합니다 |
 | [meeting-notes](plugins/meeting-notes) | 회의 전사문을 회의록 폴더 하나로 만듭니다. 결론과 할 일이 앞에 오고, 아젠다 순서로 짜고, 추정 대신 번호 질문으로 묻습니다 |
@@ -76,4 +76,4 @@ Claude Code 에서는 프롬프트에서 설치합니다.
 
 갱신은 `/plugin marketplace update jisub` 입니다. 예전 주소(`kimjisub/claude-code-kit`)로 추가한 마켓플레이스도 GitHub 가 새 주소로 이어 주므로 그대로 갱신됩니다.
 
-다른 에이전트(Hermes, Codex, Gemini CLI)는 스킬 폴더만 가져갑니다. 스킬은 `plugins/<이름>/skills/<이름>/` 에 있는 평범한 `SKILL.md` 폴더라, 그 에이전트의 스킬 폴더에 복사하거나 `npx skills add kimjisub/agent-kit --skill show` 로 넣습니다. 스킬 본문은 특정 에이전트의 도구 이름 대신 동작(파일을 연다, 사용자에게 묻는다, 서브에이전트를 띄운다)으로 쓰고, 기기마다 다른 것(페이지를 어디서 서빙하나, 파일을 어떻게 여나, 어떤 녹음기나 브라우저 도구를 쓰나)은 그 환경의 지침에 맡깁니다.
+다른 에이전트(Hermes, Codex, Gemini CLI)는 스킬 폴더만 가져갑니다. 스킬은 `plugins/<이름>/skills/<이름>/` 에 있는 평범한 `SKILL.md` 폴더라, 그 에이전트의 스킬 폴더에 복사하거나 `npx skills add kimjisub/agent-kit --skill docs` 로 넣습니다. show 는 [따로 있는 저장소](https://github.com/kimjisub/show)에서 `npx skills add kimjisub/show` 로 넣습니다. 스킬 본문은 특정 에이전트의 도구 이름 대신 동작(파일을 연다, 사용자에게 묻는다, 서브에이전트를 띄운다)으로 쓰고, 기기마다 다른 것(페이지를 어디서 서빙하나, 파일을 어떻게 여나, 어떤 녹음기나 브라우저 도구를 쓰나)은 그 환경의 지침에 맡깁니다.

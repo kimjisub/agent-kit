@@ -18,7 +18,7 @@ Draws local images inside the Claude Code terminal.
 - PNG files up to 2 MB are drawn on any OS. JPEG, GIF, WebP and larger PNG files are converted with `sips`, so they need macOS
 - Orca 1.4.272 draws terminal images at CSS pixel size, so on a high-density screen they look softer than the file
 
-Works with [show](../show): its PNG reports appear right in the terminal.
+Works with [show](https://github.com/kimjisub/show): its PNG reports appear right in the terminal.
 
 Checked on Claude Code 2.1.333 in Orca 1.4.272. It needs a Claude Code build with function hooks (`hooks/hooks.json` naming a `modules` entry).
 
@@ -34,4 +34,4 @@ Claude Code 터미널 안에 로컬 이미지를 그립니다.
 - 화면 밖으로 나간 그림은 내려놓고, 다시 화면에 들어오면 새로 보냅니다. 터미널이 지운 그림이 빈 칸으로 남지 않습니다
 - `/image-size` 로 크기를 바꾸는 창을 엽니다. `/image-size 70`, `/image-size read 50`, `/image-size reset` 은 입력창에서 바로 바꿉니다. 고른 크기는 다음 세션에도 남습니다
 
-kitty 이미지 방식(Unicode placeholder)을 지원하는 터미널(kitty, Ghostty, Orca 터미널)에서 그림이 보이고, 그 밖에서는 파일 경로가 보입니다. 2MB 이하 PNG 는 어느 OS 에서나 그리고, 다른 형식과 더 큰 PNG 는 `sips` 로 바꾸므로 macOS 가 필요합니다. [show](../show) 의 PNG 보고가 터미널에 바로 보입니다.
+kitty 이미지 방식(Unicode placeholder)을 지원하는 터미널(kitty, Ghostty, Orca 터미널)에서 그림이 보이고, 그 밖에서는 파일 경로가 보입니다. 2MB 이하 PNG 는 어느 OS 에서나 그리고, 다른 형식과 더 큰 PNG 는 `sips` 로 바꾸므로 macOS 가 필요합니다. [show](https://github.com/kimjisub/show) 의 PNG 보고가 터미널에 바로 보입니다.

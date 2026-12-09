@@ -16,7 +16,7 @@ Claude Code 에서는 플러그인을 설치한 뒤 `/config` 의 Output style �
 
 ## 쓰려면
 
-설치할 것은 없습니다. 아스키 그림 대신 페이지를 만드는 규칙(S440)은 같은 저장소의 [show](../show) 를 함께 쓰면 그대로 돕니다.
+설치할 것은 없습니다. 아스키 그림 대신 페이지를 만드는 규칙(S440)은 [show](https://github.com/kimjisub/show) 를 함께 쓰면 그대로 돕니다.
 
 ## 라이선스
 

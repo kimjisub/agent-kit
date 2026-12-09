@@ -6,14 +6,17 @@
   },
   "metadata": {
     "description": "Ways of working with coding agents (Claude Code, Hermes, Codex), one plugin per idea: skills, an output style and mods used daily and refined in real work.",
-    "version": "5.0.0"
+    "version": "5.1.0"
   },
   "plugins": [
     {
       "name": "show",
-      "source": "./plugins/show",
+      "source": {
+        "source": "github",
+        "repo": "kimjisub/show"
+      },
       "description": "When an agent's result or intent is hard to follow as text, find where the reader gets stuck and build one HTML page that unblocks it: drawn diagrams, step playback, live what-if figures, real screenshots, diffs, and a canvas of live screens joined at the buttons that lead on. Reports get verdicts, collected decisions, mobile and A4 print. Docs are in Korean.",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "category": "productivity"
     },
     {
