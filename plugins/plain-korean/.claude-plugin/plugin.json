@@ -1,6 +1,6 @@
 {
   "name": "plain-korean",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An output style for agents working in Korean: answer first, plain declarative sentences, actions and numbers instead of metaphors, keyboard-typable characters only, separate rules for chat, documents, UI copy and ghostwriting.",
   "author": {
     "name": "Jisub Kim",
