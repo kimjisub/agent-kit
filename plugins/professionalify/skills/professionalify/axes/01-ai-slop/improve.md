@@ -70,7 +70,7 @@
 
 **체크마크와 이모지.** 비교 표 1열 말고는 전부 지운다.
 
-**영어.** leverage -> use, utilize -> use, facilitate -> help, comprehensive -> full, robust -> reliable, seamless -> smooth, in order to -> to. "It is important to note that"는 지우고 바로 that 이하로. 영어 문장 층 전체는 `humanizer` 스킬이 담당한다.
+**영어.** leverage -> use, utilize -> use, facilitate -> help, comprehensive -> full, robust -> reliable, seamless -> smooth, in order to -> to. "It is important to note that"는 지우고 바로 that 이하로.
 
 ## 흔한 실수
 

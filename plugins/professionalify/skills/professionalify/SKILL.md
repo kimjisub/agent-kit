@@ -227,7 +227,6 @@ python3 <skill-authoring 폴더>/scripts/check-links.py <이 스킬의 원본 �
 
 - `professionalify-improve`(이 키트): 지적을 받아 산출물을 고치고 재사용할 원칙을 이 스킬의 축 문서와 intent에 남긴다. 인터뷰(`steps/interview.md`)와 흡수 절차가 그쪽에 있다.
 - `council`(이 키트): 교차 쓰기(Gemini 4 Neon)와 교차 검토의 호출. 모델 고르기, 로그인 확인, 읽기 전용 호출을 그쪽이 맡는다.
-- `humanizer`: 영어 문장 층 슬롭. 축 1은 영어 격조 단어와 반복 구조만 둔다.
 - `dataviz`: 차트를 실제로 그린다. 축 8은 원칙과 판정.
 - 프론트엔드 디자인 스킬과 디자인 리뷰 스킬: 화면 구현과 시각 QA. 축 13은 판정.
 - `docs`(이 키트): 문서를 HTML로 쓰고 PDF로 렌더한다. 축 10의 값을 그 레이아웃(`layouts/a4/style.css`)에 넣는다.
