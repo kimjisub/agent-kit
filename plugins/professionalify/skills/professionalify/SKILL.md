@@ -233,4 +233,3 @@ python3 <skill-authoring 폴더>/scripts/check-links.py <이 스킬의 원본 �
 - `pptx`: 슬라이드 파일 읽기와 쓰기. 축 11은 판정.
 - `skill-authoring`(이 키트): 스킬 문서의 골격과 검증. 축 16은 종류와 어투만.
 - 문체 프로파일 스킬(있으면): 사용자 본인의 문체. 지적의 원인이 개인 목소리면 그쪽.
-- `humanize-korean` 플러그인: 축 1 `sources/`의 출처. 3콜 파이프라인과 변경률 스크립트가 필요하면 그쪽.
