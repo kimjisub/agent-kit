@@ -8,7 +8,7 @@ How I work with coding agents, packed as plugins you can install one at a time. 
 
 | Plugin | What it does |
 |---|---|
-| [show](https://github.com/kimjisub/show) | When an agent's result or intent is hard to follow as text, finds where the reader gets stuck and builds one HTML page that unblocks it: drawn diagrams, step playback, live what-if figures, real screenshots, diffs. Decisions picked on the page go straight back to the session. Lives in its own repository |
+| [show](https://github.com/kimjisub/show) | When an agent's result or intent is hard to follow as text, finds where the reader gets stuck and draws it as an image that goes straight into the conversation: diagrams, charts, before and after, real screenshots, diffs. Longer reports also render to one HTML page or an A4 PDF. Lives in its own repository |
 | [docs](plugins/docs) | Writes proposals, quotes, reports, slide decks, manuals, specs and handbooks as one HTML file and renders a PDF. Content kind, layout (A4, slides, screen chapters) and brand are picked separately |
 | [professionalify](plugins/professionalify) | Measures and raises the professionalism of documents, slides, charts, diagrams and UI copy along 16 axes, and absorbs each piece of feedback back into the axis docs |
 | [meeting-notes](plugins/meeting-notes) | Turns a meeting transcript into one notes folder: decisions and actions first, agenda order, PDF, and a numbered question list instead of guesses |
@@ -55,7 +55,7 @@ MIT. Third-party parts keep their own notice next to them (`plugins/professional
 
 | 플러그인 | 하는 일 |
 |---|---|
-| [show](https://github.com/kimjisub/show) | AI 가 한 일과 의도를 글만으로 이해하기 어려울 때, 읽는 사람이 막히는 자리를 찾아 그 자리를 푸는 HTML 한 장을 만듭니다. 직접 그린 구조도, 단계 재생, 값을 바꿔 보는 그림, 실제 화면, diff 를 씁니다. 페이지에서 고른 결정은 그대로 작업 세션에 돌아갑니다. 저장소가 따로 있습니다 |
+| [show](https://github.com/kimjisub/show) | AI 가 한 일과 의도를 글만으로 이해하기 어려울 때, 읽는 사람이 막히는 자리를 찾아 그 자리를 그린 이미지를 대화에 바로 붙입니다. 구조도, 차트, 전후 비교, 실제 화면, diff 를 그립니다. 남겨 둘 긴 보고는 HTML 한 장이나 A4 PDF 로도 뽑습니다. 저장소가 따로 있습니다 |
 | [docs](plugins/docs) | 제안서, 견적서, 보고서, 발표 자료, 매뉴얼, 명세, 핸드북을 HTML 한 벌로 쓰고 PDF 로 뽑습니다. 내용 종류, 레이아웃(A4, 슬라이드, 화면 장 문서), 브랜드를 따로 고릅니다 |
 | [professionalify](plugins/professionalify) | 문서, 슬라이드, 차트, 다이어그램, 화면 문구의 전문성을 16개 축으로 재고 높이며, 받은 지적을 축 문서에 흡수합니다 |
 | [meeting-notes](plugins/meeting-notes) | 회의 전사문을 회의록 폴더 하나로 만듭니다. 결론과 할 일이 앞에 오고, 아젠다 순서로 짜고, 추정 대신 번호 질문으로 묻습니다 |
