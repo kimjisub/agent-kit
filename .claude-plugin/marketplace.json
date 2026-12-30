@@ -16,7 +16,7 @@
         "repo": "kimjisub/show"
       },
       "description": "When an agent's result or intent is hard to follow as text, find where the reader gets stuck and draw it as an image that goes straight into the conversation: diagrams, charts, before and after, real screenshots, diffs. Longer reports also render to one HTML page or an A4 PDF. Docs are in Korean.",
-      "version": "4.2.0",
+      "version": "4.2.1",
       "category": "productivity"
     },
     {
